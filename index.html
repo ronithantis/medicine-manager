@@ -1,0 +1,3002 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hub2Care">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0F766E" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B5C56" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' rx='36' fill='%230F766E'/><text x='90' y='128' font-size='110' text-anchor='middle'>💊</text></svg>">
+<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230F766E'/><text x='32' y='46' font-size='38' text-anchor='middle'>💊</text></svg>">
+<title>Hub2Care · ניהול תרופות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ============ DESIGN TOKENS — LIGHT ============ */
+  :root, [data-theme="light"] {
+    --bg: #F7F5F0;
+    --surface: #FFFFFF;
+    --surface-2: #FBFAF6;
+    --surface-elevated: #FFFFFF;
+    --primary: #0F766E;
+    --primary-dark: #0B5C56;
+    --primary-soft: #CCFBF1;
+    --primary-tint: #F0FDFA;
+    --warning: #C2410C;
+    --warning-soft: #FFEDD5;
+    --warning-tint: #FFF7ED;
+    --danger: #B91C1C;
+    --danger-soft: #FEE2E2;
+    --success: #15803D;
+    --success-soft: #DCFCE7;
+    --text: #1C1917;
+    --text-muted: #78716C;
+    --border: #E7E5E4;
+    --border-dark: #D6D3D1;
+    --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.04);
+    --shadow: 0 1px 3px rgba(28, 25, 23, 0.06), 0 4px 12px rgba(28, 25, 23, 0.04);
+    --shadow-lg: 0 12px 32px rgba(28, 25, 23, 0.12);
+    --modal-overlay: rgba(28, 25, 23, 0.45);
+    --radius-sm: 10px;
+    --radius: 16px;
+    --radius-lg: 24px;
+  }
+
+  /* ============ DESIGN TOKENS — DARK ============ */
+  [data-theme="dark"] {
+    --bg: #0C0F10;
+    --surface: #161A1B;
+    --surface-2: #1C2122;
+    --surface-elevated: #1F2425;
+    --primary: #2DD4BF;
+    --primary-dark: #14B8A6;
+    --primary-soft: #134E4A;
+    --primary-tint: #0F2E2C;
+    --warning: #FB923C;
+    --warning-soft: #431A03;
+    --warning-tint: #1F1107;
+    --danger: #F87171;
+    --danger-soft: #450A0A;
+    --success: #4ADE80;
+    --success-soft: #052E16;
+    --text: #F5F5F4;
+    --text-muted: #A8A29E;
+    --border: #2A2F30;
+    --border-dark: #3F4445;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.25);
+    --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+    --modal-overlay: rgba(0, 0, 0, 0.65);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      --bg: #0C0F10;
+      --surface: #161A1B;
+      --surface-2: #1C2122;
+      --surface-elevated: #1F2425;
+      --primary: #2DD4BF;
+      --primary-dark: #14B8A6;
+      --primary-soft: #134E4A;
+      --primary-tint: #0F2E2C;
+      --warning: #FB923C;
+      --warning-soft: #431A03;
+      --warning-tint: #1F1107;
+      --danger: #F87171;
+      --danger-soft: #450A0A;
+      --success: #4ADE80;
+      --success-soft: #052E16;
+      --text: #F5F5F4;
+      --text-muted: #A8A29E;
+      --border: #2A2F30;
+      --border-dark: #3F4445;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.25);
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+      --modal-overlay: rgba(0, 0, 0, 0.65);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    font-family: 'Heebo', 'Noto Sans Malayalam', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'kern', 'liga';
+    line-height: 1.5;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  .app {
+    max-width: 480px;
+    margin: 0 auto;
+    padding-bottom: 110px;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  /* ============ HEADER ============ */
+  .header {
+    background: linear-gradient(165deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: 18px 22px 36px;
+    border-radius: 0 0 24px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  [data-theme="dark"] .header {
+    background: linear-gradient(165deg, #134E4A 0%, #0B3937 100%);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .header {
+      background: linear-gradient(165deg, #134E4A 0%, #0B3937 100%);
+    }
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    inset-inline-start: -60px;
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, rgba(255,255,255,0.10), transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px;
+    inset-inline-end: -40px;
+    width: 180px; height: 180px;
+    background: radial-gradient(circle, rgba(255,255,255,0.06), transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 5;
+    gap: 8px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    opacity: 0.92;
+  }
+  .brand-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #5EEAD4;
+    box-shadow: 0 0 12px rgba(94, 234, 212, 0.6);
+  }
+  .header-actions { display: flex; gap: 6px; }
+  .icon-btn {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    padding: 7px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    backdrop-filter: blur(10px);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s;
+    height: 32px;
+  }
+  .icon-btn:hover { background: rgba(255,255,255,0.22); }
+  .icon-btn svg { width: 16px; height: 16px; }
+  .icon-btn.icon-only { padding: 7px; width: 32px; justify-content: center; }
+
+  .patient-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 2;
+  }
+  .patient-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    color: white;
+    flex-shrink: 0;
+    background-size: cover;
+    background-position: center;
+  }
+  .patient-name {
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0.95;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .header-time {
+    font-size: 56px;
+    font-weight: 200;
+    letter-spacing: -2px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    position: relative;
+    z-index: 2;
+  }
+  .header-date {
+    font-size: 15px;
+    opacity: 0.88;
+    margin-top: 6px;
+    font-weight: 400;
+    letter-spacing: 0.2px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ============ STATS ============ */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 0 18px;
+    margin-top: -22px;
+    position: relative;
+    z-index: 5;
+  }
+  .stat {
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 12px 8px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .stat-value {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.5px;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 5px;
+    letter-spacing: 0.4px;
+    font-weight: 500;
+  }
+  .stat.due .stat-value { color: var(--warning); }
+  .stat.upcoming .stat-value { color: var(--primary); }
+  .stat.done .stat-value { color: var(--success); }
+
+  /* ============ SECTIONS ============ */
+  .section { padding: 6px 18px 4px; margin-top: 14px; }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin: 6px 4px 12px;
+  }
+  .section-title .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    flex-shrink: 0;
+  }
+  .section-title.due { color: var(--warning); }
+  .section-title.due .dot { background: var(--warning); animation: pulse 2s ease-in-out infinite; }
+  .section-title.upcoming { color: var(--primary); }
+  .section-title.upcoming .dot { background: var(--primary); }
+  .section-title.done .dot { background: var(--success); }
+  .section-title.prn { color: var(--text); }
+  .section-title.prn .dot { background: var(--text); }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(194, 65, 12, 0.6); }
+    50% { opacity: 0.7; box-shadow: 0 0 0 8px rgba(194, 65, 12, 0); }
+  }
+
+  /* ============ MED CARD ============ */
+  .med-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow-sm);
+    animation: cardIn 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .med-card.due {
+    border-color: rgba(194, 65, 12, 0.25);
+    background: linear-gradient(135deg, var(--surface) 0%, var(--warning-tint) 100%);
+    box-shadow: 0 1px 3px rgba(194, 65, 12, 0.1), 0 8px 20px rgba(194, 65, 12, 0.06);
+    animation: cardIn 0.3s ease, dueRing 2.4s ease-in-out infinite;
+  }
+  @keyframes dueRing {
+    0%, 100% { box-shadow: 0 1px 3px rgba(194, 65, 12, 0.1), 0 8px 20px rgba(194, 65, 12, 0.06); }
+    50% { box-shadow: 0 1px 3px rgba(194, 65, 12, 0.2), 0 12px 30px rgba(194, 65, 12, 0.18); }
+  }
+  .med-card.silenced { animation: cardIn 0.3s ease; opacity: 0.92; }
+
+  .med-color-stripe {
+    position: absolute;
+    top: 0; bottom: 0;
+    inset-inline-start: 0;
+    width: 4px;
+  }
+  .color-teal { background: #14B8A6; }
+  .color-coral { background: #F97316; }
+  .color-rose { background: #E11D48; }
+  .color-violet { background: #8B5CF6; }
+  .color-sage { background: #65A30D; }
+  .color-slate { background: #475569; }
+  .color-amber { background: #D97706; }
+
+  .med-card-head {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .med-photo {
+    width: 64px; height: 64px;
+    border-radius: 14px;
+    object-fit: cover;
+    background: var(--primary-tint);
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+  }
+  .med-photo-placeholder {
+    width: 64px; height: 64px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--primary-tint) 0%, var(--primary-soft) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    flex-shrink: 0;
+    font-size: 28px;
+  }
+  .med-info { flex: 1; min-width: 0; }
+  .med-name {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0 0 5px;
+    line-height: 1.25;
+    color: var(--text);
+  }
+  .med-meta {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+  .med-time {
+    font-weight: 600;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .med-time-icon { width: 14px; height: 14px; opacity: 0.7; }
+  .med-notes {
+    margin-top: 8px;
+    padding: 8px 10px;
+    background: rgba(0,0,0,0.025);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+  [data-theme="dark"] .med-notes { background: rgba(255,255,255,0.04); }
+
+  .stock-warning {
+    margin-top: 8px;
+    padding: 7px 10px;
+    background: var(--warning-soft);
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--warning);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+  }
+  .stock-warning svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  .silence-info {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 8px 11px;
+    background: rgba(0,0,0,0.04);
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  [data-theme="dark"] .silence-info { background: rgba(255,255,255,0.05); }
+
+  .med-menu-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 4px 8px;
+    font-size: 22px;
+    line-height: 1;
+    border-radius: 8px;
+    align-self: flex-start;
+    margin-block-start: -4px;
+    margin-inline-end: -6px;
+  }
+  .med-menu-btn:hover { background: rgba(0,0,0,0.05); }
+  [data-theme="dark"] .med-menu-btn:hover { background: rgba(255,255,255,0.07); }
+
+  .med-actions {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .snooze-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    padding: 8px 4px;
+    margin-top: 6px;
+    width: 100%;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-weight: 500;
+  }
+  .snooze-btn:hover { color: var(--primary); }
+  .snooze-btn svg { width: 14px; height: 14px; }
+
+  /* ============ BUTTONS ============ */
+  .btn {
+    padding: 13px 16px;
+    border: none;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.15s, box-shadow 0.15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    line-height: 1;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-give {
+    background: var(--success);
+    color: white;
+    box-shadow: 0 1px 2px rgba(21, 128, 61, 0.2), 0 4px 8px rgba(21, 128, 61, 0.15);
+  }
+  .btn-give:hover { background: #166534; }
+  [data-theme="dark"] .btn-give { color: #052E16; }
+  .btn-skip {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border-dark);
+  }
+  .btn-skip:hover { background: var(--surface-2); }
+  .btn-primary { background: var(--primary); color: white; }
+  [data-theme="dark"] .btn-primary { color: #042F2C; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border-dark);
+  }
+  .btn-ghost:hover { background: var(--surface-2); }
+  .btn-danger-ghost {
+    background: transparent;
+    color: var(--danger);
+    border: 1px solid var(--danger-soft);
+  }
+  .btn-danger-ghost:hover { background: var(--danger-soft); }
+  [data-theme="dark"] .btn-danger-ghost { border-color: rgba(248, 113, 113, 0.3); }
+
+  /* ============ COMPACT LIST ============ */
+  .list-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .list-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .list-row:last-child { border-bottom: none; }
+  .list-row-clickable { cursor: pointer; transition: background 0.1s; }
+  .list-row-clickable:hover { background: var(--surface-2); }
+  .list-color-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .list-time {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary);
+    min-width: 56px;
+    font-variant-numeric: tabular-nums;
+  }
+  .list-row.done-row .list-time { color: var(--text-muted); font-weight: 500; font-size: 14px; }
+  .list-content { flex: 1; min-width: 0; }
+  .list-name {
+    font-weight: 500;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .list-row.done-row .list-name {
+    text-decoration: line-through;
+    text-decoration-color: var(--text-muted);
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+  .list-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .status-pill {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+  }
+  .status-pill.given { background: var(--success-soft); color: var(--success); }
+  .status-pill.skipped { background: var(--danger-soft); color: var(--danger); }
+
+  .prn-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .prn-row:last-child { border-bottom: none; }
+  .prn-row .prn-info { flex: 1; min-width: 0; }
+  .prn-log-btn {
+    background: var(--primary-tint);
+    color: var(--primary);
+    border: 1px solid var(--primary-soft);
+    padding: 7px 14px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .prn-log-btn:hover { background: var(--primary-soft); }
+
+  /* ============ EMPTY STATE ============ */
+  .empty {
+    text-align: center;
+    padding: 56px 24px 40px;
+    color: var(--text-muted);
+  }
+  .empty-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+    opacity: 0.3;
+    filter: grayscale(0.3);
+  }
+  .empty-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .empty-text {
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+  .empty.celebrate .empty-icon { opacity: 1; filter: none; }
+
+  /* ============ FAB ============ */
+  .fab {
+    position: fixed;
+    bottom: 22px;
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 999px;
+    padding: 15px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: inherit;
+    box-shadow: 0 10px 28px rgba(15, 118, 110, 0.4), 0 4px 8px rgba(15, 118, 110, 0.2);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 90;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  [dir="rtl"] .fab { transform: translateX(50%); }
+  .fab:active { transform: translateX(-50%) scale(0.96); }
+  [dir="rtl"] .fab:active { transform: translateX(50%) scale(0.96); }
+  [data-theme="dark"] .fab { color: #042F2C; box-shadow: 0 10px 28px rgba(45, 212, 191, 0.3); }
+  .fab-icon {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1;
+  }
+  [data-theme="dark"] .fab-icon { background: rgba(0,0,0,0.15); }
+
+  /* ============ MODAL ============ */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--modal-overlay);
+    backdrop-filter: blur(6px);
+    z-index: 100;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .modal-overlay.open {
+    display: flex;
+    animation: fadeIn 0.2s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .modal {
+    background: var(--surface);
+    width: 100%;
+    max-width: 480px;
+    border-radius: 24px 24px 0 0;
+    padding: 18px 22px 28px;
+    max-height: 92vh;
+    overflow-y: auto;
+    animation: slideUp 0.28s cubic-bezier(0.32, 0.72, 0.4, 1);
+    box-shadow: 0 -10px 40px rgba(0,0,0,0.15);
+    color: var(--text);
+  }
+  @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  .modal-handle {
+    width: 38px; height: 4px;
+    background: var(--border-dark);
+    border-radius: 2px;
+    margin: 0 auto 14px;
+  }
+  .modal-title {
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0 0 18px;
+    letter-spacing: -0.3px;
+  }
+  .modal-section {
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-section:last-of-type { border-bottom: none; padding-bottom: 0; }
+  .modal-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin: 0 0 10px;
+  }
+
+  /* ============ FORM FIELDS ============ */
+  .field { margin-bottom: 14px; }
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .field input[type="text"],
+  .field input[type="time"],
+  .field input[type="number"],
+  .field textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--border-dark);
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 16px;
+    background: var(--surface-2);
+    color: var(--text);
+    transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+  }
+  .field input:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: var(--surface);
+    box-shadow: 0 0 0 4px var(--primary-tint);
+  }
+  .field input.error {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+  }
+  .field textarea { resize: vertical; min-height: 60px; }
+  .field-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 5px;
+    line-height: 1.4;
+  }
+
+  /* Times list */
+  .times-list { display: flex; flex-direction: column; gap: 8px; }
+  .time-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .time-row input { flex: 1; }
+  .time-remove-btn {
+    background: transparent;
+    border: 1px solid var(--border-dark);
+    color: var(--text-muted);
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .time-remove-btn:hover { color: var(--danger); border-color: var(--danger-soft); }
+  .add-time-btn {
+    background: var(--surface-2);
+    border: 1.5px dashed var(--border-dark);
+    color: var(--text-muted);
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    width: 100%;
+    text-align: center;
+    margin-top: 4px;
+    font-weight: 500;
+  }
+  .add-time-btn:hover { color: var(--primary); border-color: var(--primary); background: var(--primary-tint); }
+
+  .days-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+  }
+  .day-chip {
+    background: var(--surface-2);
+    border: 1px solid var(--border-dark);
+    border-radius: 10px;
+    padding: 9px 0;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .day-chip:hover { border-color: var(--primary); }
+  .day-chip.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+  }
+  [data-theme="dark"] .day-chip.active { color: #042F2C; }
+
+  .colors-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .color-chip {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    padding: 0;
+    position: relative;
+  }
+  /* Higher specificity than .color-chip so colors actually render */
+  .color-chip.color-teal { background: #14B8A6; }
+  .color-chip.color-coral { background: #F97316; }
+  .color-chip.color-rose { background: #E11D48; }
+  .color-chip.color-amber { background: #D97706; }
+  .color-chip.color-sage { background: #65A30D; }
+  .color-chip.color-violet { background: #8B5CF6; }
+  .color-chip.color-slate { background: #475569; }
+  .color-chip:hover { transform: scale(1.1); }
+  .color-chip.active {
+    transform: scale(1.15);
+    box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--primary);
+    border-color: var(--surface);
+  }
+  .color-chip.active::after {
+    content: '✓';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 0;
+  }
+  .toggle-label-group { flex: 1; padding-inline-end: 14px; }
+  .toggle-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .toggle-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+  .toggle {
+    position: relative;
+    width: 48px; height: 28px;
+    background: var(--border-dark);
+    border-radius: 999px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .toggle::after {
+    content: '';
+    position: absolute;
+    top: 3px; inset-inline-start: 3px;
+    width: 22px; height: 22px;
+    background: white;
+    border-radius: 50%;
+    transition: transform 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+  [dir="rtl"] .toggle::after { inset-inline-start: auto; right: 3px; }
+  .toggle.on { background: var(--primary); }
+  .toggle.on::after { transform: translateX(20px); }
+  [dir="rtl"] .toggle.on::after { transform: translateX(-20px); }
+
+  .photo-row { display: flex; gap: 10px; align-items: center; }
+  .photo-preview {
+    width: 64px; height: 64px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 1px solid var(--border-dark);
+    flex-shrink: 0;
+  }
+  .file-btn {
+    flex: 1;
+    padding: 14px;
+    border: 1.5px dashed var(--border-dark);
+    border-radius: 11px;
+    background: var(--surface-2);
+    cursor: pointer;
+    text-align: center;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 500;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .file-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .file-btn.has-photo {
+    border-style: solid;
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-tint);
+  }
+
+  .modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  /* ============ LANG MENU (FIXED — solid bg, high z-index) ============ */
+  .lang-menu {
+    position: absolute;
+    top: 56px;
+    inset-inline-end: 22px;
+    background: var(--surface-elevated);
+    border-radius: 14px;
+    box-shadow: var(--shadow-lg), 0 0 0 1px var(--border);
+    padding: 6px;
+    min-width: 180px;
+    display: none;
+    z-index: 200;
+    border: 1px solid var(--border);
+  }
+  .lang-menu.open {
+    display: block;
+    animation: menuIn 0.18s ease;
+  }
+  @keyframes menuIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+  .lang-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 11px 14px;
+    text-align: start;
+    background: transparent;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .lang-option:hover { background: var(--surface-2); }
+  .lang-option.active {
+    background: var(--primary-tint);
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  /* ============ FOOTER ============ */
+  .footer {
+    text-align: center;
+    padding: 24px 20px 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .footer-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .footer-link {
+    background: transparent;
+    border: 1px solid var(--border-dark);
+    color: var(--text-muted);
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .footer-link:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+    background: var(--primary-tint);
+  }
+
+  /* ============ TOAST ============ */
+  .toast {
+    position: fixed;
+    bottom: 96px;
+    inset-inline-start: 50%;
+    transform: translateX(-50%) translateY(8px);
+    background: var(--text);
+    color: var(--surface);
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s;
+    box-shadow: var(--shadow-lg);
+    white-space: nowrap;
+  }
+  [dir="rtl"] .toast { transform: translateX(50%) translateY(8px); }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  [dir="rtl"] .toast.show { transform: translateX(50%) translateY(0); }
+
+  /* ============ REPORT TABLE ============ */
+  .report-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .report-table th {
+    text-align: start;
+    padding: 9px 8px;
+    background: var(--surface-2);
+    border-bottom: 2px solid var(--border-dark);
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+  }
+  .report-table td {
+    padding: 9px 8px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .report-table tr:last-child td { border-bottom: none; }
+  .report-empty {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 30px 10px;
+    font-size: 14px;
+  }
+
+  /* ============ COMPLIANCE CHART ============ */
+  .compliance-chart {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 16px;
+  }
+  .chart-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  .chart-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 60px;
+    margin-bottom: 6px;
+  }
+  .chart-bar {
+    flex: 1;
+    background: var(--border);
+    border-radius: 3px 3px 0 0;
+    position: relative;
+    transition: background 0.2s;
+    min-height: 3px;
+  }
+  .chart-bar.full { background: var(--success); }
+  .chart-bar.partial { background: var(--warning); }
+  .chart-bar.empty-day { background: var(--danger-soft); }
+  .chart-bar.no-data { background: var(--border); opacity: 0.4; }
+  .chart-bar:hover::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+    background: var(--text);
+    color: var(--surface);
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 11px;
+    white-space: nowrap;
+    margin-bottom: 4px;
+    z-index: 10;
+  }
+  [dir="rtl"] .chart-bar:hover::after { transform: translateX(50%); }
+  .chart-axis {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+
+  /* ============ SHARE ROW ============ */
+  .share-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .share-btn {
+    padding: 12px 8px;
+    border: 1px solid var(--border-dark);
+    border-radius: 12px;
+    background: var(--surface);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s;
+  }
+  .share-btn:hover { background: var(--surface-2); border-color: var(--primary); color: var(--primary); }
+  .share-btn:active { transform: scale(0.97); }
+  .share-btn svg { width: 22px; height: 22px; }
+  .share-btn.whatsapp svg { color: #25D366; }
+  .share-btn.email svg { color: var(--primary); }
+  .share-btn.print svg { color: var(--text); }
+
+  /* ============ NOTIFICATION BANNER ============ */
+  .notif-banner {
+    margin: 12px 18px 0;
+    background: var(--primary-tint);
+    border: 1px solid var(--primary-soft);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 13px;
+    color: var(--primary-dark);
+    line-height: 1.45;
+  }
+  [data-theme="dark"] .notif-banner { color: var(--primary); }
+  .notif-banner-icon { font-size: 22px; flex-shrink: 0; line-height: 1; }
+  .notif-banner-text { flex: 1; }
+  .notif-banner-actions { display: flex; gap: 8px; margin-top: 8px; }
+  .notif-banner-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  [data-theme="dark"] .notif-banner-btn { color: #042F2C; }
+  .notif-banner-dismiss {
+    background: transparent;
+    color: var(--primary-dark);
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  [data-theme="dark"] .notif-banner-dismiss { color: var(--primary); }
+
+  /* ============ THEME SEGMENT ============ */
+  .segment {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    padding: 4px;
+    background: var(--surface-2);
+    border-radius: 11px;
+    border: 1px solid var(--border);
+  }
+  .segment-btn {
+    background: transparent;
+    border: none;
+    padding: 9px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: all 0.15s;
+  }
+  .segment-btn.active {
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .avatar-row { display: flex; align-items: center; gap: 14px; }
+  .avatar-large {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: var(--primary-tint);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+    background-size: cover;
+    background-position: center;
+  }
+
+  /* ============ PRINT ============ */
+  @media print {
+    body { background: white; }
+    .no-print, .fab, .header::before, .header::after { display: none !important; }
+    .header { background: white !important; color: black !important; border: 1px solid #ccc; border-radius: 0; padding: 16px; }
+    .header-time { color: black; font-size: 24px; }
+  }
+
+  /* ============ SAFE AREA (iOS) ============ */
+  @supports (padding: max(0px)) {
+    .fab { bottom: max(22px, env(safe-area-inset-bottom)); }
+    .app { padding-bottom: max(110px, calc(110px + env(safe-area-inset-bottom))); }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <header class="header">
+    <div class="header-top">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Hub2Care</span>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="langToggle" onclick="toggleLangMenu(event)" aria-label="Language">
+          <span id="langFlag">🇮🇱</span>
+          <span id="langLabel">עברית</span>
+          <span style="opacity:0.7; font-size:10px;">▾</span>
+        </button>
+        <button class="icon-btn icon-only" onclick="openSettings()" aria-label="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+      <div class="lang-menu" id="langMenu" onclick="event.stopPropagation()">
+        <button class="lang-option active" data-lang="he" onclick="setLang('he')"><span>🇮🇱</span><span>עברית</span></button>
+        <button class="lang-option" data-lang="en" onclick="setLang('en')"><span>🇺🇸</span><span>English</span></button>
+        <button class="lang-option" data-lang="ru" onclick="setLang('ru')"><span>🇷🇺</span><span>Русский</span></button>
+        <button class="lang-option" data-lang="ml" onclick="setLang('ml')"><span>🇮🇳</span><span>മലയാളം</span></button>
+        <button class="lang-option" data-lang="tl" onclick="setLang('tl')"><span>🇵🇭</span><span>Tagalog</span></button>
+      </div>
+    </div>
+
+    <div class="patient-row" id="patientRow" style="display:none;">
+      <div class="patient-avatar" id="patientAvatar">👤</div>
+      <div class="patient-name" id="patientName"></div>
+    </div>
+
+    <div class="header-time" id="currentTime">--:--</div>
+    <div class="header-date" id="currentDate">&nbsp;</div>
+  </header>
+
+  <div class="stats">
+    <div class="stat due">
+      <div class="stat-value" id="dueCount">0</div>
+      <div class="stat-label" data-i18n="due">לביצוע</div>
+    </div>
+    <div class="stat upcoming">
+      <div class="stat-value" id="upcomingCount">0</div>
+      <div class="stat-label" data-i18n="upcoming">בהמשך</div>
+    </div>
+    <div class="stat done">
+      <div class="stat-value" id="doneCount">0</div>
+      <div class="stat-label" data-i18n="done">בוצעו</div>
+    </div>
+  </div>
+
+  <main id="mainContent"></main>
+
+  <div class="footer no-print">
+    <div class="footer-actions">
+      <button class="footer-link" onclick="openReport()" data-i18n="reportBtn">📋 דוח מפורט</button>
+      <button class="footer-link" onclick="openSettings()" data-i18n="settings">⚙ הגדרות</button>
+    </div>
+    © Hub2Care · <span data-i18n="rights">כל הזכויות שמורות</span>
+  </div>
+
+</div>
+
+<button class="fab no-print" onclick="openMedModal()" aria-label="Add">
+  <span class="fab-icon">+</span>
+  <span data-i18n="addMed">הוסף תרופה</span>
+</button>
+
+<!-- ============ ADD/EDIT MEDICINE MODAL ============ -->
+<div class="modal-overlay" id="medModal" onclick="if(event.target===this) closeMedModal()">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2 class="modal-title" id="medModalTitle" data-i18n="addMedTitle">הוספת תרופה</h2>
+
+    <div class="modal-section">
+      <div class="field">
+        <label data-i18n="lblName">שם התרופה</label>
+        <input type="text" id="medName" data-i18n-ph="phName" placeholder="">
+      </div>
+
+      <div class="field">
+        <label data-i18n="lblDose">מינון</label>
+        <input type="text" id="medDose" data-i18n-ph="phDose" placeholder="">
+      </div>
+
+      <div class="field">
+        <label data-i18n="lblColor">תיוג צבע</label>
+        <div class="colors-row" id="colorsRow">
+          <button type="button" class="color-chip color-teal" data-color="teal" onclick="selectColor('teal')" aria-label="teal"></button>
+          <button type="button" class="color-chip color-coral" data-color="coral" onclick="selectColor('coral')" aria-label="coral"></button>
+          <button type="button" class="color-chip color-rose" data-color="rose" onclick="selectColor('rose')" aria-label="rose"></button>
+          <button type="button" class="color-chip color-amber" data-color="amber" onclick="selectColor('amber')" aria-label="amber"></button>
+          <button type="button" class="color-chip color-sage" data-color="sage" onclick="selectColor('sage')" aria-label="sage"></button>
+          <button type="button" class="color-chip color-violet" data-color="violet" onclick="selectColor('violet')" aria-label="violet"></button>
+          <button type="button" class="color-chip color-slate" data-color="slate" onclick="selectColor('slate')" aria-label="slate"></button>
+        </div>
+        <div class="field-hint" data-i18n="colorHint">תיוג ויזואלי לזיהוי מהיר ברשימה. אינו משפיע על תפקוד התרופה.</div>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <div class="toggle-row" style="margin-bottom: 14px;">
+        <div class="toggle-label-group">
+          <div class="toggle-label" data-i18n="prnLabel">תרופה לפי צורך</div>
+          <div class="toggle-hint" data-i18n="prnHint">ללא לוח זמנים — תיעוד ידני בעת הצורך</div>
+        </div>
+        <div class="toggle" id="prnToggle" onclick="togglePRN()"></div>
+      </div>
+
+      <div id="schedFields">
+        <div class="field">
+          <label data-i18n="lblTimes">שעות מתן</label>
+          <div class="times-list" id="timesList"></div>
+          <button type="button" class="add-time-btn" onclick="addTimeRow()" data-i18n="addTime">+ הוסף שעת מתן</button>
+        </div>
+
+        <div class="field">
+          <label data-i18n="lblDays">ימים בשבוע</label>
+          <div class="days-grid" id="daysGrid"></div>
+          <div class="field-hint" data-i18n="daysHint">ברירת מחדל: כל הימים</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <div class="field">
+        <label data-i18n="lblPhoto">תמונה (אופציונלי)</label>
+        <div class="photo-row">
+          <img id="photoPreview" class="photo-preview" style="display:none;" alt="">
+          <label class="file-btn" id="fileBtn" for="medPhoto" data-i18n="phPhoto">📷 צלם או בחר תמונה</label>
+          <input type="file" id="medPhoto" accept="image/*" capture="environment" style="display:none;" onchange="previewPhoto(event)">
+        </div>
+      </div>
+
+      <div class="field">
+        <label data-i18n="lblStock">מלאי נותר (אופציונלי)</label>
+        <input type="number" id="medStock" min="0" data-i18n-ph="phStock" placeholder="">
+        <div class="field-hint" data-i18n="stockHint">תופיע אזהרה כשהמלאי יורד מתחת ל-7 ימים.</div>
+      </div>
+
+      <div class="field">
+        <label data-i18n="lblNotes">הערות (אופציונלי)</label>
+        <textarea id="medNotes" rows="2" data-i18n-ph="phNotes"></textarea>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeMedModal()" data-i18n="cancel">ביטול</button>
+      <button class="btn btn-primary" onclick="saveMed()" data-i18n="save">שמור</button>
+    </div>
+    <div id="deleteRow" style="margin-top:10px; display:none;">
+      <button class="btn btn-danger-ghost" style="width:100%;" onclick="deleteMed()" data-i18n="delete">מחק תרופה</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SKIP MODAL ============ -->
+<div class="modal-overlay" id="skipModal" onclick="if(event.target===this) closeSkipModal()">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2 class="modal-title" data-i18n="skipTitle">סיבת אי-מתן</h2>
+    <p style="color: var(--text-muted); margin: -8px 0 14px; font-size: 14px;" data-i18n="skipDesc">תיעוד הסיבה חשוב לדוחות לרופא ולמשפחה.</p>
+    <div class="field">
+      <textarea id="skipReason" rows="3" data-i18n-ph="phSkip"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeSkipModal()" data-i18n="cancel">ביטול</button>
+      <button class="btn btn-primary" onclick="confirmSkip()" data-i18n="confirmSkip">אישור</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ REPORT MODAL ============ -->
+<div class="modal-overlay" id="reportModal" onclick="if(event.target===this) closeReport()">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2 class="modal-title" data-i18n="reportTitle">היסטוריית מתן תרופות</h2>
+    <div id="reportContent"></div>
+    <div class="share-row">
+      <button class="share-btn whatsapp" onclick="shareWhatsApp()">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span data-i18n="shareWa">וואטסאפ</span>
+      </button>
+      <button class="share-btn email" onclick="shareEmail()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+        <span data-i18n="shareEmail">מייל</span>
+      </button>
+      <button class="share-btn print" onclick="printReport()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span data-i18n="print">הדפס</span>
+      </button>
+    </div>
+    <div class="modal-actions" style="grid-template-columns: 1fr; margin-top: 10px;">
+      <button class="btn btn-ghost" onclick="closeReport()" data-i18n="close">סגור</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SETTINGS MODAL ============ -->
+<div class="modal-overlay" id="settingsModal" onclick="if(event.target===this) closeSettings()">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <h2 class="modal-title" data-i18n="settingsTitle">הגדרות</h2>
+
+    <div class="modal-section">
+      <div class="modal-section-title" data-i18n="patientSection">פרטי המטופל/ת</div>
+      <div class="avatar-row" style="margin-bottom: 12px;">
+        <div class="avatar-large" id="settingsAvatar">👤</div>
+        <div style="flex: 1;">
+          <input type="file" id="patientPhotoInput" accept="image/*" style="display:none;" onchange="onPatientPhoto(event)">
+          <button type="button" class="btn btn-ghost" style="width:100%; font-size: 13px; padding: 9px 12px;" onclick="document.getElementById('patientPhotoInput').click()" data-i18n="changePhoto">החלף תמונה</button>
+          <button type="button" class="btn btn-danger-ghost" style="width:100%; font-size: 13px; padding: 9px 12px; margin-top: 6px; display:none;" onclick="removePatientPhoto()" id="removePhotoBtn" data-i18n="removePhoto">הסר תמונה</button>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom: 0;">
+        <label data-i18n="patientNameLbl">שם המטופל/ת</label>
+        <input type="text" id="patientNameInput" data-i18n-ph="patientNamePh" placeholder="">
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-title" data-i18n="themeSection">מראה</div>
+      <div class="segment" id="themeSegment">
+        <button class="segment-btn" data-theme-val="auto" onclick="setTheme('auto')" data-i18n="themeAuto">אוטומטי</button>
+        <button class="segment-btn" data-theme-val="light" onclick="setTheme('light')" data-i18n="themeLight">בהיר</button>
+        <button class="segment-btn" data-theme-val="dark" onclick="setTheme('dark')" data-i18n="themeDark">כהה</button>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-title" data-i18n="notifSection">התראות</div>
+      <div class="toggle-row">
+        <div class="toggle-label-group">
+          <div class="toggle-label" data-i18n="systemNotifsLabel">התראות מערכת</div>
+          <div class="toggle-hint" id="notifStatusText" data-i18n="systemNotifsHint">תזכורות גם כשהאפליקציה ברקע</div>
+        </div>
+        <div class="toggle" id="notifToggle" onclick="toggleSystemNotifs()"></div>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <div class="modal-section-title" data-i18n="backupSection">גיבוי ושחזור</div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+        <button class="btn btn-ghost" onclick="exportData()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-i18n="exportBtn">גיבוי</span>
+        </button>
+        <button class="btn btn-ghost" onclick="document.getElementById('importFile').click()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span data-i18n="importBtn">שחזור</span>
+        </button>
+        <input type="file" id="importFile" accept="application/json,.json" style="display:none;" onchange="importData(event)">
+      </div>
+      <div class="field-hint" style="margin-top: 8px;" data-i18n="backupHint">הגיבוי כולל את כל התרופות, ההיסטוריה והפרופיל.</div>
+    </div>
+
+    <div class="modal-section" style="text-align: center;">
+      <div style="font-size: 12px; color: var(--text-muted); line-height: 1.7;">
+        <div style="font-weight: 600; color: var(--text); margin-bottom: 4px;">Hub2Care</div>
+        <div data-i18n="aboutTagline">פלטפורמה דיגיטלית לטיפול בקשישים ובני משפחה</div>
+        <div style="margin-top: 6px;">v3.0</div>
+      </div>
+    </div>
+
+    <div class="modal-actions" style="grid-template-columns: 1fr;">
+      <button class="btn btn-primary" onclick="closeSettings()" data-i18n="doneBtn">סיום</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* Hub2Care Medicine Manager v3 */
+
+const T = {
+  he: {
+    lang: "עברית", flag: "🇮🇱",
+    due: "כעת", upcoming: "בהמשך", done: "הסתיימו",
+    sectionDue: "כעת — סמן לאחר מתן", sectionUpcoming: "בהמשך היום", sectionDone: "בוצעו היום", sectionPRN: "לפי צורך",
+    emptyAllTitle: "ברוכה הבאה",
+    emptyAll: "עדיין לא הוגדרו תרופות. הוסיפי תרופה ראשונה כדי להתחיל.",
+    emptyTodayTitle: "כל הכבוד!", emptyToday: "סיימת את כל התרופות להיום.",
+    addMed: "הוסף תרופה", addMedTitle: "הוספת תרופה", editMedTitle: "עריכת תרופה",
+    lblName: "שם התרופה", phName: "לדוגמה: ארמלוסין",
+    lblTimes: "שעות מתן", addTime: "+ הוסף שעת מתן",
+    lblDays: "ימים בשבוע", daysHint: "ברירת מחדל: כל הימים",
+    lblDose: "מינון", phDose: "לדוגמה: כדור אחד",
+    lblColor: "תיוג צבע (אופציונלי)",
+    colorHint: "תיוג ויזואלי לזיהוי מהיר. אינו משפיע על תפקוד התרופה.",
+    lblPhoto: "תמונה (אופציונלי)", phPhoto: "📷 צלם או בחר תמונה", photoChosen: "✓ תמונה נבחרה",
+    lblStock: "מלאי נותר (אופציונלי)", phStock: "מספר יחידות", stockHint: "תופיע אזהרה כשהמלאי יורד מתחת ל-7 ימים.",
+    stockLow: "מלאי נמוך", stockUnits: "יחידות נותרו",
+    lblNotes: "הערות (אופציונלי)", phNotes: "הוראות מיוחדות, אזהרות...",
+    prnLabel: "תרופה לפי צורך", prnHint: "ללא לוח זמנים — תיעוד ידני בעת הצורך",
+    prnLogBtn: "תעד מתן",
+    give: "ניתן ✓", skip: "לא ניתן",
+    skipTitle: "סיבת אי-מתן", skipDesc: "תיעוד הסיבה חשוב לדוחות לרופא ולמשפחה.",
+    phSkip: "מדוע התרופה לא ניתנה? (חובה)", confirmSkip: "אישור",
+    save: "שמור", cancel: "ביטול", close: "סגור", print: "הדפס", doneBtn: "סיום",
+    delete: "🗑️ מחק תרופה", deleteConfirm: "למחוק את התרופה? ניתן לשחזר רק על ידי הוספה מחדש.",
+    reportTitle: "היסטוריית מתן תרופות", reportBtn: "📋 דוח מפורט",
+    noLogs: "עדיין אין רישומי מתן. ההיסטוריה תופיע כאן.",
+    colDate: "תאריך", colTime: "שעה", colMed: "תרופה", colStatus: "סטטוס",
+    statusGiven: "ניתן", statusSkipped: "לא ניתן", statusPRN: "לפי צורך",
+    toastSaved: "נשמר ✓", toastGiven: "סומן כניתן ✓", toastSkipped: "סומן כלא ניתן",
+    toastDeleted: "התרופה נמחקה",
+    rights: "כל הזכויות שמורות",
+    nameRequired: "נא להזין שם תרופה", timeRequired: "נא לבחור שעה לפחות אחת", reasonRequired: "נא להזין סיבה",
+    snooze: "השתק 30 דק׳", snoozed: "מושתק עד", toastSnoozed: "תזכורות הושתקו ל-30 דקות",
+    shareWa: "וואטסאפ", shareEmail: "מייל", emailSubject: "דוח מתן תרופות - Hub2Care",
+    reportHeader: "דוח מתן תרופות", reportFooter: "הופק על ידי Hub2Care",
+    statsThisWeek: "השבוע", statsGiven: "ניתן בזמן", statsSkipped: "לא ניתן", statsTotal: "סה״כ",
+    chart14: "היענות 14 הימים האחרונים",
+    notifAsk: "האם להפעיל התראות מערכת? כך תקבלי תזכורת גם כשהאפליקציה סגורה.",
+    notifYes: "הפעל התראות", notifNo: "לא תודה",
+    notifTitle: "💊 הגיע הזמן לתת תרופה", notifBody: "מתוזמן ל-",
+    toastNotifEnabled: "התראות מערכת הופעלו ✓",
+    settings: "⚙ הגדרות", settingsTitle: "הגדרות",
+    patientSection: "פרטי המטופל/ת", patientNameLbl: "שם המטופל/ת", patientNamePh: "לדוגמה: רחל כהן",
+    changePhoto: "החלף תמונה", removePhoto: "הסר תמונה",
+    themeSection: "מראה", themeAuto: "אוטומטי", themeLight: "בהיר", themeDark: "כהה",
+    notifSection: "התראות", systemNotifsLabel: "התראות מערכת", systemNotifsHint: "תזכורות גם כשהאפליקציה ברקע",
+    notifBlocked: "ההתראות חסומות. יש לאפשר ידנית בהגדרות הדפדפן.",
+    backupSection: "גיבוי ושחזור", exportBtn: "גיבוי", importBtn: "שחזור",
+    backupHint: "הגיבוי כולל את כל התרופות, ההיסטוריה והפרופיל.",
+    aboutTagline: "פלטפורמה דיגיטלית לטיפול בקשישים ובני משפחה",
+    importConfirm: "השחזור ידרוס את כל הנתונים הקיימים. להמשיך?",
+    toastImported: "הנתונים שוחזרו בהצלחה ✓", toastImportFail: "שגיאה בשחזור הקובץ",
+    toastExported: "הגיבוי הורד ✓",
+    days: ["א׳","ב׳","ג׳","ד׳","ה׳","ו׳","ש׳"]
+  },
+  en: {
+    lang: "English", flag: "🇺🇸",
+    due: "Now", upcoming: "Later", done: "Done",
+    sectionDue: "Now — tap after giving", sectionUpcoming: "Later today", sectionDone: "Given today", sectionPRN: "As needed",
+    emptyAllTitle: "Welcome",
+    emptyAll: "No medicines configured yet. Add the first one to get started.",
+    emptyTodayTitle: "All done!", emptyToday: "You've completed all medicines for today.",
+    addMed: "Add Medicine", addMedTitle: "Add Medicine", editMedTitle: "Edit Medicine",
+    lblName: "Medicine name", phName: "e.g. Armolosin",
+    lblTimes: "Times", addTime: "+ Add time",
+    lblDays: "Days of week", daysHint: "Default: every day",
+    lblDose: "Dose", phDose: "e.g. 1 tablet",
+    lblColor: "Color tag (optional)",
+    colorHint: "Visual tag for quick identification. Doesn't affect medicine behavior.",
+    lblPhoto: "Photo (optional)", phPhoto: "📷 Take or choose photo", photoChosen: "✓ Photo selected",
+    lblStock: "Stock remaining (optional)", phStock: "Number of units", stockHint: "A warning shows when stock runs low.",
+    stockLow: "Low stock", stockUnits: "units left",
+    lblNotes: "Notes (optional)", phNotes: "Special instructions, warnings...",
+    prnLabel: "As-needed medicine", prnHint: "No schedule — log manually when given",
+    prnLogBtn: "Log dose",
+    give: "Given ✓", skip: "Not given",
+    skipTitle: "Reason for not giving", skipDesc: "Recording the reason matters for reports to the doctor and family.",
+    phSkip: "Why was the medicine not given? (required)", confirmSkip: "Confirm",
+    save: "Save", cancel: "Cancel", close: "Close", print: "Print", doneBtn: "Done",
+    delete: "🗑️ Delete medicine", deleteConfirm: "Delete this medicine? You'll need to add it again to restore it.",
+    reportTitle: "Medicine history", reportBtn: "📋 Detailed report",
+    noLogs: "No records yet. History will appear here.",
+    colDate: "Date", colTime: "Time", colMed: "Medicine", colStatus: "Status",
+    statusGiven: "Given", statusSkipped: "Not given", statusPRN: "As needed",
+    toastSaved: "Saved ✓", toastGiven: "Marked as given ✓", toastSkipped: "Marked as not given",
+    toastDeleted: "Medicine deleted",
+    rights: "All rights reserved",
+    nameRequired: "Please enter a medicine name", timeRequired: "Please pick at least one time", reasonRequired: "Please enter a reason",
+    snooze: "Snooze 30 min", snoozed: "Silenced until", toastSnoozed: "Reminders silenced for 30 minutes",
+    shareWa: "WhatsApp", shareEmail: "Email", emailSubject: "Medicine report - Hub2Care",
+    reportHeader: "Medicine administration report", reportFooter: "Generated by Hub2Care",
+    statsThisWeek: "This week", statsGiven: "Given on time", statsSkipped: "Not given", statsTotal: "Total",
+    chart14: "14-day compliance",
+    notifAsk: "Enable system notifications? You'll get reminders even when the app is closed.",
+    notifYes: "Enable notifications", notifNo: "No thanks",
+    notifTitle: "💊 Time to give medicine", notifBody: "Scheduled for ",
+    toastNotifEnabled: "Notifications enabled ✓",
+    settings: "⚙ Settings", settingsTitle: "Settings",
+    patientSection: "Patient profile", patientNameLbl: "Patient name", patientNamePh: "e.g. Rachel Cohen",
+    changePhoto: "Change photo", removePhoto: "Remove photo",
+    themeSection: "Appearance", themeAuto: "Auto", themeLight: "Light", themeDark: "Dark",
+    notifSection: "Notifications", systemNotifsLabel: "System notifications", systemNotifsHint: "Reminders even when app is in the background",
+    notifBlocked: "Notifications are blocked. Enable manually in browser settings.",
+    backupSection: "Backup & restore", exportBtn: "Export", importBtn: "Import",
+    backupHint: "Backup includes all medicines, history and profile.",
+    aboutTagline: "Digital platform for elderly care",
+    importConfirm: "Import will overwrite all existing data. Continue?",
+    toastImported: "Data restored successfully ✓", toastImportFail: "Failed to import file",
+    toastExported: "Backup downloaded ✓",
+    days: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]
+  },
+  ru: {
+    lang: "Русский", flag: "🇷🇺",
+    due: "Сейчас", upcoming: "Позже", done: "Готово",
+    sectionDue: "Сейчас — отметьте после выдачи", sectionUpcoming: "Позже сегодня", sectionDone: "Выдано сегодня", sectionPRN: "По необходимости",
+    emptyAllTitle: "Добро пожаловать",
+    emptyAll: "Лекарства ещё не добавлены. Добавьте первое, чтобы начать.",
+    emptyTodayTitle: "Отлично!", emptyToday: "Все лекарства на сегодня выданы.",
+    addMed: "Добавить лекарство", addMedTitle: "Добавить лекарство", editMedTitle: "Изменить лекарство",
+    lblName: "Название лекарства", phName: "напр. Армолосин",
+    lblTimes: "Время", addTime: "+ Добавить время",
+    lblDays: "Дни недели", daysHint: "По умолчанию: каждый день",
+    lblDose: "Доза", phDose: "напр. 1 таблетка",
+    lblColor: "Цветная метка (по желанию)",
+    colorHint: "Визуальная метка для быстрого распознавания. Не влияет на лекарство.",
+    lblPhoto: "Фото (по желанию)", phPhoto: "📷 Снять или выбрать фото", photoChosen: "✓ Фото выбрано",
+    lblStock: "Остаток (по желанию)", phStock: "Количество единиц", stockHint: "Предупреждение появится при низком остатке.",
+    stockLow: "Мало запаса", stockUnits: "ед. осталось",
+    lblNotes: "Заметки (по желанию)", phNotes: "Особые указания, предупреждения...",
+    prnLabel: "Лекарство по необходимости", prnHint: "Без расписания — запись вручную при выдаче",
+    prnLogBtn: "Записать выдачу",
+    give: "Дано ✓", skip: "Не дано",
+    skipTitle: "Причина не-выдачи", skipDesc: "Запись причины важна для отчётов врачу и семье.",
+    phSkip: "Почему лекарство не было выдано? (обязательно)", confirmSkip: "Подтвердить",
+    save: "Сохранить", cancel: "Отмена", close: "Закрыть", print: "Печать", doneBtn: "Готово",
+    delete: "🗑️ Удалить лекарство", deleteConfirm: "Удалить это лекарство? Восстановить можно только повторным добавлением.",
+    reportTitle: "История выдачи лекарств", reportBtn: "📋 Подробный отчёт",
+    noLogs: "Пока нет записей. История появится здесь.",
+    colDate: "Дата", colTime: "Время", colMed: "Лекарство", colStatus: "Статус",
+    statusGiven: "Дано", statusSkipped: "Не дано", statusPRN: "По необх.",
+    toastSaved: "Сохранено ✓", toastGiven: "Отмечено как дано ✓", toastSkipped: "Отмечено как не дано",
+    toastDeleted: "Лекарство удалено",
+    rights: "Все права защищены",
+    nameRequired: "Введите название лекарства", timeRequired: "Выберите хотя бы одно время", reasonRequired: "Введите причину",
+    snooze: "Отложить 30 мин", snoozed: "Отложено до", toastSnoozed: "Напоминания отложены на 30 минут",
+    shareWa: "WhatsApp", shareEmail: "Email", emailSubject: "Отчёт по лекарствам - Hub2Care",
+    reportHeader: "Отчёт о выдаче лекарств", reportFooter: "Создано в Hub2Care",
+    statsThisWeek: "За неделю", statsGiven: "Вовремя", statsSkipped: "Не дано", statsTotal: "Всего",
+    chart14: "Соблюдение за 14 дней",
+    notifAsk: "Включить системные уведомления? Получайте напоминания, даже когда приложение закрыто.",
+    notifYes: "Включить", notifNo: "Не сейчас",
+    notifTitle: "💊 Время дать лекарство", notifBody: "Запланировано на ",
+    toastNotifEnabled: "Уведомления включены ✓",
+    settings: "⚙ Настройки", settingsTitle: "Настройки",
+    patientSection: "Пациент", patientNameLbl: "Имя пациента", patientNamePh: "напр. Анна Иванова",
+    changePhoto: "Сменить фото", removePhoto: "Удалить фото",
+    themeSection: "Оформление", themeAuto: "Авто", themeLight: "Светлая", themeDark: "Тёмная",
+    notifSection: "Уведомления", systemNotifsLabel: "Системные уведомления", systemNotifsHint: "Напоминания даже когда приложение в фоне",
+    notifBlocked: "Уведомления заблокированы. Включите в настройках браузера.",
+    backupSection: "Резервная копия", exportBtn: "Экспорт", importBtn: "Импорт",
+    backupHint: "Копия содержит все лекарства, историю и профиль.",
+    aboutTagline: "Цифровая платформа для ухода за пожилыми",
+    importConfirm: "Импорт заменит все существующие данные. Продолжить?",
+    toastImported: "Данные восстановлены ✓", toastImportFail: "Ошибка при импорте",
+    toastExported: "Копия скачана ✓",
+    days: ["Вс","Пн","Вт","Ср","Чт","Пт","Сб"]
+  },
+  ml: {
+    lang: "മലയാളം", flag: "🇮🇳",
+    due: "ഇപ്പോൾ", upcoming: "പിന്നീട്", done: "കഴിഞ്ഞു",
+    sectionDue: "ഇപ്പോൾ — നൽകിയ ശേഷം ടാപ്പ് ചെയ്യുക", sectionUpcoming: "ഇന്ന് പിന്നീട്", sectionDone: "ഇന്ന് നൽകി", sectionPRN: "ആവശ്യാനുസരണം",
+    emptyAllTitle: "സ്വാഗതം",
+    emptyAll: "മരുന്നുകൾ ഇതുവരെ ചേർത്തിട്ടില്ല. ആരംഭിക്കാൻ ആദ്യത്തേത് ചേർക്കുക.",
+    emptyTodayTitle: "എല്ലാം കഴിഞ്ഞു!", emptyToday: "ഇന്നത്തെ എല്ലാ മരുന്നുകളും നൽകി.",
+    addMed: "മരുന്ന് ചേർക്കുക", addMedTitle: "മരുന്ന് ചേർക്കുക", editMedTitle: "മരുന്ന് എഡിറ്റ് ചെയ്യുക",
+    lblName: "മരുന്നിന്റെ പേര്", phName: "ഉദാ. അർമോളോസിൻ",
+    lblTimes: "സമയങ്ങൾ", addTime: "+ സമയം ചേർക്കുക",
+    lblDays: "ആഴ്ചയിലെ ദിവസങ്ങൾ", daysHint: "സ്ഥിരസ്ഥിതി: എല്ലാ ദിവസവും",
+    lblDose: "അളവ്", phDose: "ഉദാ. 1 ഗുളിക",
+    lblColor: "നിറ ടാഗ് (ഓപ്ഷണൽ)",
+    colorHint: "വേഗത്തിൽ തിരിച്ചറിയാനുള്ള വിഷ്വൽ ടാഗ്. മരുന്നിന്റെ പ്രവർത്തനത്തെ ബാധിക്കില്ല.",
+    lblPhoto: "ഫോട്ടോ (ഓപ്ഷണൽ)", phPhoto: "📷 ഫോട്ടോ എടുക്കുക", photoChosen: "✓ ഫോട്ടോ തിരഞ്ഞെടുത്തു",
+    lblStock: "സ്റ്റോക്ക് (ഓപ്ഷണൽ)", phStock: "യൂണിറ്റുകളുടെ എണ്ണം", stockHint: "സ്റ്റോക്ക് കുറയുമ്പോൾ മുന്നറിയിപ്പ് ലഭിക്കും.",
+    stockLow: "സ്റ്റോക്ക് കുറവ്", stockUnits: "യൂണിറ്റ് ബാക്കി",
+    lblNotes: "കുറിപ്പുകൾ (ഓപ്ഷണൽ)", phNotes: "പ്രത്യേക നിർദ്ദേശങ്ങൾ, മുന്നറിയിപ്പുകൾ...",
+    prnLabel: "ആവശ്യാനുസരണ മരുന്ന്", prnHint: "ഷെഡ്യൂൾ ഇല്ല — നൽകുമ്പോൾ സ്വമേധയാ രേഖപ്പെടുത്തുക",
+    prnLogBtn: "നൽകിയത് രേഖപ്പെടുത്തുക",
+    give: "നൽകി ✓", skip: "നൽകിയില്ല",
+    skipTitle: "നൽകാത്തതിന്റെ കാരണം", skipDesc: "ഡോക്ടർക്കും കുടുംബത്തിനുമുള്ള റിപ്പോർട്ടുകൾക്ക് കാരണം രേഖപ്പെടുത്തുന്നത് പ്രധാനമാണ്.",
+    phSkip: "എന്തുകൊണ്ട് മരുന്ന് നൽകിയില്ല? (നിർബന്ധം)", confirmSkip: "സ്ഥിരീകരിക്കുക",
+    save: "സേവ് ചെയ്യുക", cancel: "റദ്ദാക്കുക", close: "അടയ്ക്കുക", print: "പ്രിന്റ്", doneBtn: "പൂർത്തിയായി",
+    delete: "🗑️ മരുന്ന് ഇല്ലാതാക്കുക", deleteConfirm: "ഈ മരുന്ന് ഇല്ലാതാക്കണോ? പുനഃസ്ഥാപിക്കാൻ വീണ്ടും ചേർക്കേണ്ടി വരും.",
+    reportTitle: "മരുന്ന് ചരിത്രം", reportBtn: "📋 വിശദമായ റിപ്പോർട്ട്",
+    noLogs: "രേഖകളില്ല. ചരിത്രം ഇവിടെ ദൃശ്യമാകും.",
+    colDate: "തീയതി", colTime: "സമയം", colMed: "മരുന്ന്", colStatus: "സ്ഥിതി",
+    statusGiven: "നൽകി", statusSkipped: "നൽകിയില്ല", statusPRN: "ആവശ്യാനു.",
+    toastSaved: "സേവ് ചെയ്തു ✓", toastGiven: "നൽകിയതായി അടയാളപ്പെടുത്തി ✓", toastSkipped: "നൽകിയില്ലെന്ന് അടയാളപ്പെടുത്തി",
+    toastDeleted: "മരുന്ന് ഇല്ലാതാക്കി",
+    rights: "എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം",
+    nameRequired: "മരുന്നിന്റെ പേര് നൽകുക", timeRequired: "ഒരു സമയമെങ്കിലും തിരഞ്ഞെടുക്കുക", reasonRequired: "കാരണം നൽകുക",
+    snooze: "30 മിനിറ്റ് നീട്ടുക", snoozed: "മ്യൂട്ട് ചെയ്തത്", toastSnoozed: "30 മിനിറ്റ് ഓർമ്മപ്പെടുത്തലുകൾ നിശ്ശബ്ദമാക്കി",
+    shareWa: "വാട്സാപ്പ്", shareEmail: "ഇമെയിൽ", emailSubject: "മരുന്ന് റിപ്പോർട്ട് - Hub2Care",
+    reportHeader: "മരുന്ന് നൽകിയ റിപ്പോർട്ട്", reportFooter: "Hub2Care തയ്യാറാക്കിയത്",
+    statsThisWeek: "ഈ ആഴ്ച", statsGiven: "സമയത്ത് നൽകി", statsSkipped: "നൽകിയില്ല", statsTotal: "ആകെ",
+    chart14: "14 ദിവസത്തെ പാലിക്കൽ",
+    notifAsk: "സിസ്റ്റം അറിയിപ്പുകൾ പ്രവർത്തനക്ഷമമാക്കണോ?",
+    notifYes: "പ്രവർത്തനക്ഷമമാക്കുക", notifNo: "വേണ്ട",
+    notifTitle: "💊 മരുന്ന് നൽകാനുള്ള സമയം", notifBody: "നിശ്ചയിച്ച സമയം ",
+    toastNotifEnabled: "അറിയിപ്പുകൾ പ്രവർത്തനക്ഷമമാക്കി ✓",
+    settings: "⚙ ക്രമീകരണങ്ങൾ", settingsTitle: "ക്രമീകരണങ്ങൾ",
+    patientSection: "രോഗിയുടെ വിവരങ്ങൾ", patientNameLbl: "രോഗിയുടെ പേര്", patientNamePh: "ഉദാ. രാഹുൽ",
+    changePhoto: "ഫോട്ടോ മാറ്റുക", removePhoto: "ഫോട്ടോ നീക്കം ചെയ്യുക",
+    themeSection: "ദൃശ്യഭാവം", themeAuto: "സ്വയം", themeLight: "ലൈറ്റ്", themeDark: "ഡാർക്ക്",
+    notifSection: "അറിയിപ്പുകൾ", systemNotifsLabel: "സിസ്റ്റം അറിയിപ്പുകൾ", systemNotifsHint: "ആപ്പ് പശ്ചാത്തലത്തിലുള്ളപ്പോഴും ഓർമ്മപ്പെടുത്തൽ",
+    notifBlocked: "അറിയിപ്പുകൾ തടഞ്ഞിരിക്കുന്നു. ബ്രൗസർ ക്രമീകരണങ്ങളിൽ പ്രവർത്തനക്ഷമമാക്കുക.",
+    backupSection: "ബാക്കപ്പ് & പുനഃസ്ഥാപനം", exportBtn: "എക്സ്പോർട്ട്", importBtn: "ഇംപോർട്ട്",
+    backupHint: "ബാക്കപ്പിൽ എല്ലാ മരുന്നുകളും ചരിത്രവും ഉൾപ്പെടുന്നു.",
+    aboutTagline: "വയോജന പരിചരണത്തിനുള്ള ഡിജിറ്റൽ പ്ലാറ്റ്ഫോം",
+    importConfirm: "ഇംപോർട്ട് നിലവിലുള്ള എല്ലാ ഡാറ്റയും മാറ്റിയെഴുതും. തുടരണോ?",
+    toastImported: "ഡാറ്റ പുനഃസ്ഥാപിച്ചു ✓", toastImportFail: "ഫയൽ ഇംപോർട്ട് ചെയ്യാനായില്ല",
+    toastExported: "ബാക്കപ്പ് ഡൗൺലോഡ് ചെയ്തു ✓",
+    days: ["ഞാ","തി","ചൊ","ബു","വ്യാ","വെ","ശ"]
+  },
+  tl: {
+    lang: "Tagalog", flag: "🇵🇭",
+    due: "Ngayon", upcoming: "Mamaya", done: "Tapos",
+    sectionDue: "Ngayon — i-tap pagkatapos ibigay", sectionUpcoming: "Mamaya ngayong araw", sectionDone: "Naibigay ngayon", sectionPRN: "Kapag kailangan",
+    emptyAllTitle: "Mabuhay",
+    emptyAll: "Wala pang gamot. Magdagdag ng una para magsimula.",
+    emptyTodayTitle: "Tapos na lahat!", emptyToday: "Naibigay mo na ang lahat ng gamot ngayong araw.",
+    addMed: "Magdagdag", addMedTitle: "Magdagdag ng gamot", editMedTitle: "I-edit ang gamot",
+    lblName: "Pangalan ng gamot", phName: "hal. Armolosin",
+    lblTimes: "Mga oras", addTime: "+ Magdagdag ng oras",
+    lblDays: "Mga araw", daysHint: "Default: araw-araw",
+    lblDose: "Dosis", phDose: "hal. 1 tableta",
+    lblColor: "Kulay tag (opsyonal)",
+    colorHint: "Visual tag para sa mabilis na pagkilala. Hindi nakakaapekto sa gamot.",
+    lblPhoto: "Larawan (opsyonal)", phPhoto: "📷 Kumuha o pumili ng larawan", photoChosen: "✓ Napili ang larawan",
+    lblStock: "Natitirang stock (opsyonal)", phStock: "Bilang ng yunit", stockHint: "May babala kapag mababa ang stock.",
+    stockLow: "Mababang stock", stockUnits: "natitira",
+    lblNotes: "Mga tala (opsyonal)", phNotes: "Espesyal na tagubilin, babala...",
+    prnLabel: "Gamot kapag kailangan", prnHint: "Walang iskedyul — manu-manong i-record kapag binigay",
+    prnLogBtn: "I-record",
+    give: "Naibigay ✓", skip: "Hindi naibigay",
+    skipTitle: "Dahilan ng hindi pagbibigay", skipDesc: "Mahalaga ang pagre-record ng dahilan para sa ulat sa doktor at pamilya.",
+    phSkip: "Bakit hindi naibigay ang gamot? (kailangan)", confirmSkip: "Kumpirmahin",
+    save: "I-save", cancel: "Kanselahin", close: "Isara", print: "I-print", doneBtn: "Tapos",
+    delete: "🗑️ Tanggalin", deleteConfirm: "Tanggalin ang gamot na ito? Kailangan idagdag ulit para mabawi.",
+    reportTitle: "Kasaysayan ng gamot", reportBtn: "📋 Detalyadong ulat",
+    noLogs: "Walang record pa. Lalabas dito ang kasaysayan.",
+    colDate: "Petsa", colTime: "Oras", colMed: "Gamot", colStatus: "Status",
+    statusGiven: "Naibigay", statusSkipped: "Hindi naibigay", statusPRN: "Kailangan",
+    toastSaved: "Na-save ✓", toastGiven: "Minarkahan bilang naibigay ✓", toastSkipped: "Minarkahan bilang hindi naibigay",
+    toastDeleted: "Natanggal ang gamot",
+    rights: "Lahat ng karapatan ay nakalaan",
+    nameRequired: "Maglagay ng pangalan", timeRequired: "Pumili ng kahit isang oras", reasonRequired: "Maglagay ng dahilan",
+    snooze: "I-snooze 30 min", snoozed: "Tahimik hanggang", toastSnoozed: "Pinatahimik ang paalala sa 30 minuto",
+    shareWa: "WhatsApp", shareEmail: "Email", emailSubject: "Ulat ng gamot - Hub2Care",
+    reportHeader: "Ulat sa pagbibigay ng gamot", reportFooter: "Ginawa ng Hub2Care",
+    statsThisWeek: "Ngayong linggo", statsGiven: "Nasa oras", statsSkipped: "Hindi naibigay", statsTotal: "Kabuuan",
+    chart14: "14 araw na pagsunod",
+    notifAsk: "Paganahin ang system notifications?",
+    notifYes: "Paganahin", notifNo: "Hindi salamat",
+    notifTitle: "💊 Oras na para sa gamot", notifBody: "Naka-iskedyul sa ",
+    toastNotifEnabled: "Pinagana ang notifications ✓",
+    settings: "⚙ Mga setting", settingsTitle: "Mga setting",
+    patientSection: "Profile ng pasyente", patientNameLbl: "Pangalan ng pasyente", patientNamePh: "hal. Maria Santos",
+    changePhoto: "Palitan ang larawan", removePhoto: "Tanggalin ang larawan",
+    themeSection: "Itsura", themeAuto: "Awto", themeLight: "Maliwanag", themeDark: "Madilim",
+    notifSection: "Mga abiso", systemNotifsLabel: "System notifications", systemNotifsHint: "Paalala kahit sa background ang app",
+    notifBlocked: "Naka-block ang notifications. Paganahin sa browser settings.",
+    backupSection: "Backup at restore", exportBtn: "I-export", importBtn: "I-import",
+    backupHint: "Kasama sa backup ang lahat ng gamot, kasaysayan, at profile.",
+    aboutTagline: "Digital platform para sa pangangalaga ng matatanda",
+    importConfirm: "Mapapalitan ng import ang lahat ng kasalukuyang data. Magpatuloy?",
+    toastImported: "Na-restore ang data ✓", toastImportFail: "Hindi ma-import ang file",
+    toastExported: "Na-download ang backup ✓",
+    days: ["Lin","Lun","Mar","Miy","Huw","Biy","Sab"]
+  }
+};
+
+const RTL_LANGS = ['he'];
+const LOCALE_MAP = { he: 'he-IL', en: 'en-US', ru: 'ru-RU', ml: 'ml-IN', tl: 'fil-PH' };
+
+// ============ STATE ============
+let medicines = JSON.parse(localStorage.getItem('h2c_medicines') || '[]');
+let logs = JSON.parse(localStorage.getItem('h2c_logs') || '[]');
+let currentLang = localStorage.getItem('h2c_lang') || 'he';
+let currentTheme = localStorage.getItem('h2c_theme') || 'auto';
+let patient = JSON.parse(localStorage.getItem('h2c_patient') || '{"name":"","photo":""}');
+
+let editingMedId = null;
+let pendingSkipDoseKey = null;
+let pendingPhoto = null;
+let editFormState = { times: ['08:00'], days: [0,1,2,3,4,5,6], color: 'teal', isPRN: false };
+
+let lastRepeatAt = {};
+let notifPermAsked = localStorage.getItem('h2c_notif_asked') === '1';
+
+const REPEAT_INTERVAL_MS = 5 * 60 * 1000;
+const SNOOZE_DURATION_MS = 30 * 60 * 1000;
+
+function isoToday() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+
+let alertedToday = new Set(JSON.parse(localStorage.getItem('h2c_alerted_' + isoToday()) || '[]'));
+let snoozedUntil = JSON.parse(localStorage.getItem('h2c_snoozed_' + isoToday()) || '{}');
+
+// ============ MIGRATION ============
+(function migrate() {
+  let changed = false;
+  if (medicines.length === 0) {
+    const oldMeds = JSON.parse(localStorage.getItem('medicines') || '[]');
+    if (oldMeds.length) { medicines = oldMeds; changed = true; }
+  }
+  medicines = medicines.map(m => {
+    let updated = false;
+    const out = { ...m };
+    if (!out.times) {
+      out.times = out.time ? [out.time] : [];
+      updated = true;
+    }
+    if (!Array.isArray(out.days)) { out.days = [0,1,2,3,4,5,6]; updated = true; }
+    if (!out.color) { out.color = 'teal'; updated = true; }
+    if (out.stock === undefined) { out.stock = null; updated = true; }
+    if (out.isPRN === undefined) { out.isPRN = false; updated = true; }
+    if (updated) changed = true;
+    return out;
+  });
+  if (logs.length === 0) {
+    const oldLogs = JSON.parse(localStorage.getItem('medLogs') || '[]');
+    if (oldLogs.length) {
+      logs = oldLogs.map(l => ({ ...l, dateISO: l.dateISO || isoToday() }));
+      changed = true;
+    }
+  }
+  if (changed) saveAll();
+})();
+
+function saveAll() {
+  localStorage.setItem('h2c_medicines', JSON.stringify(medicines));
+  localStorage.setItem('h2c_logs', JSON.stringify(logs));
+}
+function saveSnooze() {
+  localStorage.setItem('h2c_snoozed_' + isoToday(), JSON.stringify(snoozedUntil));
+}
+function savePatient() {
+  localStorage.setItem('h2c_patient', JSON.stringify(patient));
+}
+
+(function cleanupDailyKeys() {
+  const prefixes = ['h2c_alerted_', 'h2c_snoozed_'];
+  for (let i = localStorage.length - 1; i >= 0; i--) {
+    const key = localStorage.key(i);
+    if (!key) continue;
+    const prefix = prefixes.find(p => key.startsWith(p));
+    if (prefix) {
+      const dateStr = key.replace(prefix, '');
+      const date = new Date(dateStr);
+      const daysOld = (Date.now() - date.getTime()) / (1000*60*60*24);
+      if (daysOld > 7) localStorage.removeItem(key);
+    }
+  }
+})();
+
+// ============ AUDIO ============
+let audioCtx = null;
+function ensureAudio() {
+  if (!audioCtx) {
+    try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {}
+  }
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+}
+document.addEventListener('click', ensureAudio, { once: true });
+document.addEventListener('touchstart', ensureAudio, { once: true });
+
+function playAlert(escalation) {
+  if (!audioCtx) return;
+  try {
+    const now = audioCtx.currentTime;
+    const pattern = escalation > 0 ? [880, 660, 880, 660, 880] : [880, 660, 880];
+    const volume = escalation > 0 ? 0.16 : 0.12;
+    pattern.forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.type = 'sine'; osc.frequency.value = freq;
+      const start = now + i * 0.25;
+      gain.gain.setValueAtTime(0, start);
+      gain.gain.linearRampToValueAtTime(volume, start + 0.04);
+      gain.gain.linearRampToValueAtTime(0, start + 0.22);
+      osc.start(start); osc.stop(start + 0.25);
+    });
+  } catch(e) {}
+}
+
+// ============ NOTIFICATIONS ============
+function canNotify() {
+  return 'Notification' in window && Notification.permission === 'granted';
+}
+function showSystemNotification(med, time) {
+  if (!canNotify()) return;
+  try {
+    const t = T[currentLang];
+    const n = new Notification(t.notifTitle + ' · ' + med.name, {
+      body: t.notifBody + time + (med.dose ? ' · ' + med.dose : ''),
+      tag: 'med-' + med.id + '-' + time + '-' + isoToday(),
+      renotify: true,
+      requireInteraction: true,
+      icon: 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="%230F766E"/><text x="50" y="68" font-size="55" text-anchor="middle">💊</text></svg>'
+    });
+    n.onclick = () => { window.focus(); n.close(); };
+  } catch(e) {}
+}
+
+async function requestNotifPerm() {
+  if (!('Notification' in window)) { dismissNotifBanner(); return; }
+  try {
+    const result = await Notification.requestPermission();
+    notifPermAsked = true;
+    localStorage.setItem('h2c_notif_asked', '1');
+    if (result === 'granted') toast(T[currentLang].toastNotifEnabled);
+    dismissNotifBanner();
+    refreshNotifToggle();
+  } catch(e) { dismissNotifBanner(); }
+}
+function dismissNotifBanner() {
+  notifPermAsked = true;
+  localStorage.setItem('h2c_notif_asked', '1');
+  const b = document.getElementById('notifBanner');
+  if (b) b.remove();
+}
+
+// ============ I18N ============
+function setLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('h2c_lang', lang);
+  const dir = RTL_LANGS.includes(lang) ? 'rtl' : 'ltr';
+  document.documentElement.setAttribute('dir', dir);
+  document.documentElement.setAttribute('lang', lang);
+
+  document.getElementById('langFlag').textContent = T[lang].flag;
+  document.getElementById('langLabel').textContent = T[lang].lang;
+
+  document.querySelectorAll('.lang-option').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (T[lang][key] !== undefined) el.textContent = T[lang][key];
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    const key = el.getAttribute('data-i18n-ph');
+    if (T[lang][key] !== undefined) el.placeholder = T[lang][key];
+  });
+
+  closeLangMenu();
+  updateClock();
+  render();
+}
+
+function toggleLangMenu(e) {
+  e.stopPropagation();
+  document.getElementById('langMenu').classList.toggle('open');
+}
+function closeLangMenu() {
+  document.getElementById('langMenu').classList.remove('open');
+}
+document.addEventListener('click', closeLangMenu);
+
+// ============ THEME ============
+function applyTheme() {
+  const html = document.documentElement;
+  if (currentTheme === 'auto') {
+    html.removeAttribute('data-theme');
+  } else {
+    html.setAttribute('data-theme', currentTheme);
+  }
+  document.querySelectorAll('[data-theme-val]').forEach(b => {
+    b.classList.toggle('active', b.dataset.themeVal === currentTheme);
+  });
+}
+function setTheme(theme) {
+  currentTheme = theme;
+  localStorage.setItem('h2c_theme', theme);
+  applyTheme();
+}
+
+// ============ CLOCK ============
+function updateClock() {
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2,'0');
+  const mm = String(now.getMinutes()).padStart(2,'0');
+  document.getElementById('currentTime').textContent = hh + ':' + mm;
+  try {
+    document.getElementById('currentDate').textContent = now.toLocaleDateString(LOCALE_MAP[currentLang] || 'en-US',
+      { weekday: 'long', day: 'numeric', month: 'long' });
+  } catch(e) {
+    document.getElementById('currentDate').textContent = now.toDateString();
+  }
+}
+
+// ============ PATIENT ============
+function refreshPatientHeader() {
+  const row = document.getElementById('patientRow');
+  if (!patient.name && !patient.photo) {
+    row.style.display = 'none';
+    return;
+  }
+  row.style.display = 'flex';
+  const avatar = document.getElementById('patientAvatar');
+  if (patient.photo) {
+    avatar.style.backgroundImage = "url('" + patient.photo + "')";
+    avatar.style.background = "url('" + patient.photo + "') center/cover no-repeat";
+    avatar.textContent = '';
+  } else {
+    avatar.style.background = 'rgba(255,255,255,0.2)';
+    avatar.textContent = '👤';
+  }
+  document.getElementById('patientName').textContent = patient.name || '';
+}
+
+// ============ HELPERS ============
+function nowMin() { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+function timeToMin(t) { const [h, m] = t.split(':').map(Number); return h * 60 + m; }
+function getLog(medId, time) {
+  return logs.find(l => l.medId === medId && l.dateISO === isoToday() && l.scheduledTime === time);
+}
+function escapeHtml(s) {
+  if (s == null) return '';
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function activeToday(med) {
+  const dow = new Date().getDay();
+  return med.days.includes(dow);
+}
+function doseKey(medId, time) { return medId + ':' + time; }
+
+// ============ RENDER ============
+function render() {
+  const t = T[currentLang];
+  const main = document.getElementById('mainContent');
+  main.innerHTML = '';
+
+  if (medicines.length === 0) {
+    main.innerHTML = '<div class="empty"><div class="empty-icon">💊</div><div class="empty-title">' + t.emptyAllTitle + '</div><div class="empty-text">' + t.emptyAll + '</div></div>';
+    setStat(0, 0, 0);
+    return;
+  }
+
+  const cur = nowMin();
+  const due = [], upcoming = [], doneToday = [], prn = [];
+
+  medicines.forEach(med => {
+    if (med.isPRN) {
+      prn.push(med);
+      logs.filter(l => l.medId === med.id && l.dateISO === isoToday()).forEach(log => {
+        doneToday.push({ med, time: log.scheduledTime || log.time, log, isPRN: true });
+      });
+      return;
+    }
+    if (!activeToday(med)) return;
+    (med.times || []).forEach(time => {
+      const log = getLog(med.id, time);
+      if (log) {
+        doneToday.push({ med, time, log, isPRN: false });
+      } else if (timeToMin(time) <= cur) {
+        due.push({ med, time });
+      } else {
+        upcoming.push({ med, time });
+      }
+    });
+  });
+
+  due.sort((a,b) => timeToMin(a.time) - timeToMin(b.time));
+  upcoming.sort((a,b) => timeToMin(a.time) - timeToMin(b.time));
+  doneToday.sort((a,b) => {
+    const ta = a.time && a.time.includes(':') ? timeToMin(a.time) : 0;
+    const tb = b.time && b.time.includes(':') ? timeToMin(b.time) : 0;
+    return ta - tb;
+  });
+
+  setStat(due.length, upcoming.length, doneToday.length);
+
+  if (due.length > 0) {
+    let html = '<div class="section"><div class="section-title due"><span class="dot"></span><span>' + t.sectionDue + '</span></div>';
+    due.forEach(({ med, time }) => html += renderMedCard(med, time));
+    html += '</div>';
+    main.insertAdjacentHTML('beforeend', html);
+  }
+
+  if (upcoming.length > 0) {
+    let html = '<div class="section"><div class="section-title upcoming"><span class="dot"></span><span>' + t.sectionUpcoming + '</span></div><div class="list-card">';
+    upcoming.forEach(({ med, time }) => {
+      html += '<div class="list-row list-row-clickable" onclick="editMed(' + med.id + ')">' +
+        '<div class="list-color-dot color-' + med.color + '"></div>' +
+        '<div class="list-time">' + time + '</div>' +
+        '<div class="list-content"><div class="list-name">' + escapeHtml(med.name) + '</div>' +
+        (med.dose ? '<div class="list-sub">' + escapeHtml(med.dose) + '</div>' : '') +
+        '</div><span style="color: var(--text-muted); font-size: 18px;">›</span></div>';
+    });
+    html += '</div></div>';
+    main.insertAdjacentHTML('beforeend', html);
+  }
+
+  if (prn.length > 0) {
+    let html = '<div class="section"><div class="section-title prn"><span class="dot"></span><span>' + t.sectionPRN + '</span></div><div class="list-card">';
+    prn.forEach(med => {
+      html += '<div class="prn-row">' +
+        '<div class="list-color-dot color-' + med.color + '"></div>' +
+        '<div class="prn-info"><div class="list-name">' + escapeHtml(med.name) + '</div>' +
+        (med.dose ? '<div class="list-sub">' + escapeHtml(med.dose) + '</div>' : '') +
+        '</div>' +
+        '<button class="prn-log-btn" onclick="logPRN(' + med.id + ')">' + t.prnLogBtn + '</button>' +
+        '<button class="med-menu-btn" onclick="editMed(' + med.id + ')" aria-label="Edit">⋯</button>' +
+        '</div>';
+    });
+    html += '</div></div>';
+    main.insertAdjacentHTML('beforeend', html);
+  }
+
+  if (doneToday.length > 0) {
+    let html = '<div class="section"><div class="section-title done"><span class="dot"></span><span>' + t.sectionDone + '</span></div><div class="list-card">';
+    doneToday.forEach(({ med, time, log, isPRN }) => {
+      const status = log.status === 'given' ? 'given' : 'skipped';
+      const statusText = isPRN && log.status === 'given' ? t.statusPRN : (status === 'given' ? t.statusGiven : t.statusSkipped);
+      html += '<div class="list-row done-row">' +
+        '<div class="list-color-dot color-' + med.color + '"></div>' +
+        '<div class="list-time">' + (time || '—') + '</div>' +
+        '<div class="list-content"><div class="list-name">' + escapeHtml(med.name) + '</div></div>' +
+        '<span class="status-pill ' + status + '">' + statusText + '</span></div>';
+    });
+    html += '</div></div>';
+    main.insertAdjacentHTML('beforeend', html);
+  }
+
+  const scheduledTodayCount = medicines.reduce((acc, m) => acc + (m.isPRN || !activeToday(m) ? 0 : (m.times || []).length), 0);
+  if (due.length === 0 && upcoming.length === 0 && doneToday.length > 0 && scheduledTodayCount > 0 &&
+      doneToday.filter(d => !d.isPRN).length === scheduledTodayCount) {
+    main.insertAdjacentHTML('afterbegin', '<div class="empty celebrate" style="padding-bottom: 8px;"><div class="empty-icon">🎉</div><div class="empty-title">' + t.emptyTodayTitle + '</div><div class="empty-text">' + t.emptyToday + '</div></div>');
+  }
+
+  // Auto-alert with repeat & snooze
+  const nowMs = Date.now();
+  due.forEach(({ med, time }) => {
+    const key = doseKey(med.id, time);
+    if (snoozedUntil[key] && nowMs < snoozedUntil[key]) return;
+    if (timeToMin(time) > cur) return;
+
+    const last = lastRepeatAt[key] || 0;
+    const isFirstAlert = !alertedToday.has(key);
+    const shouldRepeat = !isFirstAlert && (nowMs - last) >= REPEAT_INTERVAL_MS;
+
+    if (isFirstAlert || shouldRepeat) {
+      const minutesOverdue = cur - timeToMin(time);
+      const escalation = minutesOverdue >= 15 ? 1 : 0;
+      playAlert(escalation);
+      showSystemNotification(med, time);
+      lastRepeatAt[key] = nowMs;
+      if (isFirstAlert) {
+        alertedToday.add(key);
+        localStorage.setItem('h2c_alerted_' + isoToday(), JSON.stringify([...alertedToday]));
+      }
+    }
+  });
+}
+
+function setStat(d, u, done) {
+  document.getElementById('dueCount').textContent = d;
+  document.getElementById('upcomingCount').textContent = u;
+  document.getElementById('doneCount').textContent = done;
+}
+
+function renderMedCard(med, time) {
+  const t = T[currentLang];
+  const photo = med.photo
+    ? '<img class="med-photo" src="' + med.photo + '" alt="">'
+    : '<div class="med-photo-placeholder">💊</div>';
+  const key = doseKey(med.id, time);
+  const nowMs = Date.now();
+  const isSnoozed = snoozedUntil[key] && nowMs < snoozedUntil[key];
+  const snoozedTimeStr = isSnoozed
+    ? new Date(snoozedUntil[key]).toLocaleTimeString(LOCALE_MAP[currentLang] || 'en-US', { hour: '2-digit', minute: '2-digit' })
+    : '';
+
+  let stockBlock = '';
+  if (med.stock !== null && med.stock !== undefined) {
+    const dailyDoses = (med.times || []).length || 1;
+    const daysLeft = dailyDoses > 0 ? Math.floor(med.stock / dailyDoses) : 999;
+    if (med.stock <= 0 || daysLeft <= 7) {
+      const warnIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+      stockBlock = '<div class="stock-warning">' + warnIcon + t.stockLow + ': ' + Math.max(0, med.stock) + ' ' + t.stockUnits + '</div>';
+    }
+  }
+
+  const silenceIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path d="M13.73 21a2 2 0 0 1-3.46 0"/><path d="M18.63 13A17.89 17.89 0 0 1 18 8"/><path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"/><path d="M18 8a6 6 0 0 0-9.33-5"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
+  return '<div class="med-card due ' + (isSnoozed ? 'silenced' : '') + '">' +
+    '<div class="med-color-stripe color-' + med.color + '"></div>' +
+    '<div class="med-card-head">' + photo +
+      '<div class="med-info">' +
+        '<h3 class="med-name">' + escapeHtml(med.name) + '</h3>' +
+        '<div class="med-meta">' +
+          '<span class="med-time">' +
+            '<svg class="med-time-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' +
+            time +
+          '</span>' +
+          (med.dose ? '<span>' + escapeHtml(med.dose) + '</span>' : '') +
+        '</div>' +
+        (med.notes ? '<div class="med-notes">' + escapeHtml(med.notes) + '</div>' : '') +
+        stockBlock +
+      '</div>' +
+      '<button class="med-menu-btn" onclick="editMed(' + med.id + ')" aria-label="Edit">⋯</button>' +
+    '</div>' +
+    (isSnoozed ? '<div class="silence-info">' + silenceIcon + t.snoozed + ' ' + snoozedTimeStr + '</div>' : '') +
+    '<div class="med-actions">' +
+      '<button class="btn btn-give" onclick="markGiven(' + med.id + ', \'' + time + '\')">' + t.give + '</button>' +
+      '<button class="btn btn-skip" onclick="askSkip(' + med.id + ', \'' + time + '\')">' + t.skip + '</button>' +
+    '</div>' +
+    (!isSnoozed ? '<button class="snooze-btn" onclick="snoozeMed(' + med.id + ', \'' + time + '\')">' + silenceIcon + t.snooze + '</button>' : '') +
+  '</div>';
+}
+
+// ============ ACTIONS ============
+function clearAlertState(medId, time) {
+  const key = doseKey(medId, time);
+  delete lastRepeatAt[key];
+  delete snoozedUntil[key];
+  saveSnooze();
+}
+
+function snoozeMed(id, time) {
+  const key = doseKey(id, time);
+  snoozedUntil[key] = Date.now() + SNOOZE_DURATION_MS;
+  saveSnooze();
+  toast(T[currentLang].toastSnoozed);
+  render();
+}
+
+function decrementStock(med) {
+  if (med.stock !== null && med.stock !== undefined && med.stock > 0) {
+    med.stock = Math.max(0, med.stock - 1);
+  }
+}
+
+function markGiven(id, time) {
+  const med = medicines.find(m => m.id === id);
+  if (!med) return;
+  const now = new Date();
+  logs.push({
+    dateISO: isoToday(),
+    date: now.toLocaleDateString(LOCALE_MAP[currentLang] || 'en-US'),
+    time: now.toLocaleTimeString(LOCALE_MAP[currentLang] || 'en-US', { hour: '2-digit', minute: '2-digit' }),
+    medId: id,
+    medName: med.name,
+    scheduledTime: time,
+    status: 'given',
+    reason: ''
+  });
+  decrementStock(med);
+  clearAlertState(id, time);
+  saveAll();
+  toast(T[currentLang].toastGiven);
+  render();
+}
+
+function logPRN(id) {
+  const med = medicines.find(m => m.id === id);
+  if (!med) return;
+  const now = new Date();
+  const timeStr = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+  logs.push({
+    dateISO: isoToday(),
+    date: now.toLocaleDateString(LOCALE_MAP[currentLang] || 'en-US'),
+    time: now.toLocaleTimeString(LOCALE_MAP[currentLang] || 'en-US', { hour: '2-digit', minute: '2-digit' }),
+    medId: id,
+    medName: med.name,
+    scheduledTime: timeStr,
+    status: 'given',
+    reason: '',
+    isPRN: true
+  });
+  decrementStock(med);
+  saveAll();
+  toast(T[currentLang].toastGiven);
+  render();
+}
+
+function askSkip(id, time) {
+  pendingSkipDoseKey = { id, time };
+  document.getElementById('skipReason').value = '';
+  document.getElementById('skipModal').classList.add('open');
+  setTimeout(() => document.getElementById('skipReason').focus(), 100);
+}
+function closeSkipModal() {
+  document.getElementById('skipModal').classList.remove('open');
+  pendingSkipDoseKey = null;
+}
+function confirmSkip() {
+  if (!pendingSkipDoseKey) return;
+  const reason = document.getElementById('skipReason').value.trim();
+  if (!reason) { toast(T[currentLang].reasonRequired); return; }
+  const { id, time } = pendingSkipDoseKey;
+  const med = medicines.find(m => m.id === id);
+  const now = new Date();
+  logs.push({
+    dateISO: isoToday(),
+    date: now.toLocaleDateString(LOCALE_MAP[currentLang] || 'en-US'),
+    time: now.toLocaleTimeString(LOCALE_MAP[currentLang] || 'en-US', { hour: '2-digit', minute: '2-digit' }),
+    medId: id,
+    medName: med.name,
+    scheduledTime: time,
+    status: 'skipped',
+    reason: reason
+  });
+  clearAlertState(id, time);
+  saveAll();
+  closeSkipModal();
+  toast(T[currentLang].toastSkipped);
+  render();
+}
+
+// ============ ADD/EDIT MED MODAL ============
+function openMedModal() {
+  editingMedId = null;
+  pendingPhoto = null;
+  editFormState = { times: ['08:00'], days: [0,1,2,3,4,5,6], color: 'teal', isPRN: false };
+  document.getElementById('medModalTitle').textContent = T[currentLang].addMedTitle;
+  document.getElementById('medName').value = '';
+  document.getElementById('medDose').value = '';
+  document.getElementById('medNotes').value = '';
+  document.getElementById('medStock').value = '';
+  document.getElementById('medPhoto').value = '';
+  document.getElementById('photoPreview').style.display = 'none';
+  const fb = document.getElementById('fileBtn');
+  fb.classList.remove('has-photo');
+  fb.textContent = T[currentLang].phPhoto;
+  document.getElementById('deleteRow').style.display = 'none';
+  refreshFormUI();
+  document.getElementById('medModal').classList.add('open');
+  setTimeout(() => document.getElementById('medName').focus(), 100);
+}
+
+function editMed(id) {
+  const med = medicines.find(m => m.id === id);
+  if (!med) return;
+  editingMedId = id;
+  pendingPhoto = 'unchanged';
+  editFormState = {
+    times: [...(med.times && med.times.length ? med.times : ['08:00'])],
+    days: [...(med.days || [0,1,2,3,4,5,6])],
+    color: med.color || 'teal',
+    isPRN: !!med.isPRN
+  };
+  document.getElementById('medModalTitle').textContent = T[currentLang].editMedTitle;
+  document.getElementById('medName').value = med.name;
+  document.getElementById('medDose').value = med.dose || '';
+  document.getElementById('medNotes').value = med.notes || '';
+  document.getElementById('medStock').value = med.stock != null ? med.stock : '';
+  document.getElementById('medPhoto').value = '';
+  const prev = document.getElementById('photoPreview');
+  const fb = document.getElementById('fileBtn');
+  if (med.photo) {
+    prev.src = med.photo;
+    prev.style.display = 'block';
+    fb.classList.add('has-photo');
+    fb.textContent = T[currentLang].photoChosen;
+  } else {
+    prev.style.display = 'none';
+    fb.classList.remove('has-photo');
+    fb.textContent = T[currentLang].phPhoto;
+  }
+  document.getElementById('deleteRow').style.display = 'block';
+  refreshFormUI();
+  document.getElementById('medModal').classList.add('open');
+}
+
+function closeMedModal() {
+  document.getElementById('medModal').classList.remove('open');
+  editingMedId = null;
+  pendingPhoto = null;
+  document.getElementById('medName').classList.remove('error');
+}
+
+function refreshFormUI() {
+  renderTimesList();
+  renderDaysGrid();
+  document.querySelectorAll('.color-chip').forEach(c => {
+    c.classList.toggle('active', c.dataset.color === editFormState.color);
+  });
+  const tg = document.getElementById('prnToggle');
+  tg.classList.toggle('on', editFormState.isPRN);
+  document.getElementById('schedFields').style.display = editFormState.isPRN ? 'none' : 'block';
+}
+
+function renderTimesList() {
+  const list = document.getElementById('timesList');
+  list.innerHTML = '';
+  editFormState.times.forEach((t, i) => {
+    const row = document.createElement('div');
+    row.className = 'time-row';
+    const removeBtn = editFormState.times.length > 1
+      ? '<button type="button" class="time-remove-btn" onclick="removeTime(' + i + ')" aria-label="remove">×</button>'
+      : '';
+    row.innerHTML = '<input type="time" value="' + t + '" onchange="updateTime(' + i + ', this.value)">' + removeBtn;
+    list.appendChild(row);
+  });
+}
+function updateTime(i, val) { editFormState.times[i] = val; }
+function removeTime(i) { editFormState.times.splice(i, 1); renderTimesList(); }
+function addTimeRow() { editFormState.times.push('12:00'); renderTimesList(); }
+
+function renderDaysGrid() {
+  const grid = document.getElementById('daysGrid');
+  const days = T[currentLang].days;
+  grid.innerHTML = '';
+  days.forEach((label, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'day-chip' + (editFormState.days.includes(i) ? ' active' : '');
+    btn.textContent = label;
+    btn.onclick = () => toggleDay(i);
+    grid.appendChild(btn);
+  });
+}
+function toggleDay(i) {
+  if (editFormState.days.includes(i)) {
+    if (editFormState.days.length > 1) {
+      editFormState.days = editFormState.days.filter(d => d !== i);
+    }
+  } else {
+    editFormState.days.push(i);
+  }
+  renderDaysGrid();
+}
+
+function selectColor(c) {
+  editFormState.color = c;
+  document.querySelectorAll('.color-chip').forEach(chip => {
+    chip.classList.toggle('active', chip.dataset.color === c);
+  });
+}
+
+function togglePRN() {
+  editFormState.isPRN = !editFormState.isPRN;
+  refreshFormUI();
+}
+
+function previewPhoto(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    pendingPhoto = ev.target.result;
+    const prev = document.getElementById('photoPreview');
+    prev.src = ev.target.result;
+    prev.style.display = 'block';
+    const fb = document.getElementById('fileBtn');
+    fb.classList.add('has-photo');
+    fb.textContent = T[currentLang].photoChosen;
+  };
+  reader.readAsDataURL(file);
+}
+
+function saveMed() {
+  const t = T[currentLang];
+  const nameEl = document.getElementById('medName');
+  const name = nameEl.value.trim();
+  const dose = document.getElementById('medDose').value.trim();
+  const notes = document.getElementById('medNotes').value.trim();
+  const stockVal = document.getElementById('medStock').value;
+  const stock = stockVal === '' ? null : Math.max(0, parseInt(stockVal) || 0);
+
+  nameEl.classList.toggle('error', !name);
+  if (!name) { toast(t.nameRequired); return; }
+
+  if (!editFormState.isPRN) {
+    if (editFormState.times.length === 0) { toast(t.timeRequired); return; }
+    editFormState.times = [...new Set(editFormState.times)].sort();
+  }
+
+  const photo = pendingPhoto === 'unchanged'
+    ? ((medicines.find(m => m.id === editingMedId) || {}).photo || '')
+    : (pendingPhoto || '');
+
+  if (editingMedId) {
+    const med = medicines.find(m => m.id === editingMedId);
+    if (med) {
+      med.name = name;
+      med.times = editFormState.isPRN ? [] : editFormState.times;
+      med.days = editFormState.days;
+      med.color = editFormState.color;
+      med.isPRN = editFormState.isPRN;
+      med.dose = dose;
+      med.notes = notes;
+      med.stock = stock;
+      med.photo = photo;
+    }
+  } else {
+    medicines.push({
+      id: Date.now(),
+      name,
+      times: editFormState.isPRN ? [] : editFormState.times,
+      days: editFormState.days,
+      color: editFormState.color,
+      isPRN: editFormState.isPRN,
+      dose, notes, stock, photo
+    });
+    if (medicines.length === 1 && !notifPermAsked && 'Notification' in window && Notification.permission === 'default') {
+      setTimeout(() => showNotifBanner(), 800);
+    }
+  }
+  saveAll();
+  toast(t.toastSaved);
+  closeMedModal();
+  render();
+}
+
+function deleteMed() {
+  if (!editingMedId) return;
+  if (!confirm(T[currentLang].deleteConfirm)) return;
+  medicines = medicines.filter(m => m.id !== editingMedId);
+  saveAll();
+  toast(T[currentLang].toastDeleted);
+  closeMedModal();
+  render();
+}
+
+// ============ REPORT ============
+function buildWeeklyStats() {
+  const cutoff = new Date();
+  cutoff.setHours(0,0,0,0);
+  cutoff.setDate(cutoff.getDate() - 6);
+  const cutoffStr = cutoff.getFullYear() + '-' + String(cutoff.getMonth()+1).padStart(2,'0') + '-' + String(cutoff.getDate()).padStart(2,'0');
+  const recent = logs.filter(l => (l.dateISO || '') >= cutoffStr);
+  const given = recent.filter(l => l.status === 'given').length;
+  const skipped = recent.filter(l => l.status === 'skipped').length;
+  const total = given + skipped;
+  const pct = total > 0 ? Math.round((given / total) * 100) : 0;
+  return { given, skipped, total, pct };
+}
+
+function buildComplianceChart() {
+  const t = T[currentLang];
+  const days = [];
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  for (let i = 13; i >= 0; i--) {
+    const d = new Date(today);
+    d.setDate(d.getDate() - i);
+    const iso = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    const dayLogs = logs.filter(l => l.dateISO === iso);
+    const given = dayLogs.filter(l => l.status === 'given').length;
+    const total = dayLogs.length;
+    days.push({ iso, given, total, label: d.getDate() });
+  }
+  if (days.every(d => d.total === 0)) return '';
+
+  const barsHtml = days.map(d => {
+    const pct = d.total > 0 ? d.given / d.total : 0;
+    let cls = 'no-data';
+    let height = 8;
+    if (d.total > 0) {
+      height = Math.max(8, pct * 56);
+      if (pct === 1) cls = 'full';
+      else if (pct === 0) cls = 'empty-day';
+      else cls = 'partial';
+    }
+    const tooltip = d.total > 0 ? d.given + '/' + d.total : '—';
+    return '<div class="chart-bar ' + cls + '" style="height:' + height + 'px;" data-tooltip="' + tooltip + '"></div>';
+  }).join('');
+
+  return '<div class="compliance-chart">' +
+    '<div class="chart-title">' + t.chart14 + '</div>' +
+    '<div class="chart-bars">' + barsHtml + '</div>' +
+    '<div class="chart-axis"><span>' + days[0].label + '</span><span>' + days[13].label + '</span></div>' +
+    '</div>';
+}
+
+function openReport() {
+  const t = T[currentLang];
+  const content = document.getElementById('reportContent');
+  const stats = buildWeeklyStats();
+  const chart = buildComplianceChart();
+
+  let statsHtml = '';
+  if (stats.total > 0) {
+    statsHtml = '<div style="background: var(--surface-2); border-radius: 12px; padding: 14px; margin-bottom: 16px; border: 1px solid var(--border);">' +
+      '<div style="font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;">' + t.statsThisWeek + ' · ' + stats.pct + '%</div>' +
+      '<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; text-align: center;">' +
+        '<div><div style="font-size: 22px; font-weight: 700; color: var(--success); font-variant-numeric: tabular-nums;">' + stats.given + '</div><div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">' + t.statsGiven + '</div></div>' +
+        '<div><div style="font-size: 22px; font-weight: 700; color: var(--danger); font-variant-numeric: tabular-nums;">' + stats.skipped + '</div><div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">' + t.statsSkipped + '</div></div>' +
+        '<div><div style="font-size: 22px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums;">' + stats.total + '</div><div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">' + t.statsTotal + '</div></div>' +
+      '</div></div>';
+  }
+
+  if (logs.length === 0) {
+    content.innerHTML = statsHtml + chart + '<div class="report-empty">' + t.noLogs + '</div>';
+  } else {
+    const sorted = logs.slice().sort((a, b) => {
+      const da = new Date((a.dateISO || '1970-01-01') + 'T' + (a.scheduledTime || '00:00'));
+      const db = new Date((b.dateISO || '1970-01-01') + 'T' + (b.scheduledTime || '00:00'));
+      return db - da;
+    });
+    let html = '<table class="report-table"><thead><tr><th>' + t.colDate + '</th><th>' + t.colTime + '</th><th>' + t.colMed + '</th><th>' + t.colStatus + '</th></tr></thead><tbody>';
+    sorted.forEach(l => {
+      const status = l.status === 'given' ? 'given' : 'skipped';
+      const statusText = l.isPRN && l.status === 'given' ? t.statusPRN : (status === 'given' ? t.statusGiven : t.statusSkipped);
+      html += '<tr>' +
+        '<td>' + escapeHtml(l.date || l.dateISO || '') + '</td>' +
+        '<td>' + escapeHtml(l.scheduledTime || '-') + '</td>' +
+        '<td><strong>' + escapeHtml(l.medName) + '</strong></td>' +
+        '<td><span class="status-pill ' + status + '">' + statusText + '</span>' +
+        (l.reason ? '<div style="margin-top:4px; font-size:12px; color: var(--text-muted);">' + escapeHtml(l.reason) + '</div>' : '') +
+        '</td></tr>';
+    });
+    html += '</tbody></table>';
+    content.innerHTML = statsHtml + chart + html;
+  }
+  document.getElementById('reportModal').classList.add('open');
+}
+function closeReport() {
+  document.getElementById('reportModal').classList.remove('open');
+}
+
+// ============ REPORT EXPORT ============
+function buildReportText() {
+  const t = T[currentLang];
+  const stats = buildWeeklyStats();
+  const sorted = logs.slice().sort((a, b) => {
+    const da = new Date((a.dateISO || '1970-01-01') + 'T' + (a.scheduledTime || '00:00'));
+    const db = new Date((b.dateISO || '1970-01-01') + 'T' + (b.scheduledTime || '00:00'));
+    return db - da;
+  });
+
+  let txt = '📋 ' + t.reportHeader + '\n';
+  if (patient.name) txt += patient.name + '\n';
+  txt += new Date().toLocaleDateString(LOCALE_MAP[currentLang] || 'en-US') + '\n';
+  txt += '━━━━━━━━━━━━━━━━━━━━\n\n';
+
+  if (stats.total > 0) {
+    txt += '📊 ' + t.statsThisWeek + ' (' + stats.pct + '%)\n';
+    txt += '✓ ' + t.statsGiven + ': ' + stats.given + '\n';
+    txt += '✗ ' + t.statsSkipped + ': ' + stats.skipped + '\n\n';
+  }
+
+  if (sorted.length === 0) {
+    txt += t.noLogs + '\n';
+  } else {
+    let lastDate = '';
+    sorted.forEach(l => {
+      const d = l.date || l.dateISO || '';
+      if (d !== lastDate) { txt += '\n📅 ' + d + '\n'; lastDate = d; }
+      const icon = l.status === 'given' ? '✓' : '✗';
+      const statusText = l.isPRN && l.status === 'given' ? t.statusPRN : (l.status === 'given' ? t.statusGiven : t.statusSkipped);
+      txt += '  ' + icon + ' ' + (l.scheduledTime || '-') + ' · ' + l.medName + ' (' + statusText + ')';
+      if (l.reason) txt += ' — ' + l.reason;
+      txt += '\n';
+    });
+  }
+
+  txt += '\n━━━━━━━━━━━━━━━━━━━━\n' + t.reportFooter;
+  return txt;
+}
+
+function shareWhatsApp() {
+  window.open('https://wa.me/?text=' + encodeURIComponent(buildReportText()), '_blank');
+}
+function shareEmail() {
+  const t = T[currentLang];
+  const subject = t.emailSubject + (patient.name ? ' · ' + patient.name : '') + ' - ' + new Date().toLocaleDateString(LOCALE_MAP[currentLang] || 'en-US');
+  window.location.href = 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(buildReportText());
+}
+
+function printReport() {
+  const t = T[currentLang];
+  const stats = buildWeeklyStats();
+  const sorted = logs.slice().sort((a, b) => {
+    const da = new Date((a.dateISO || '1970-01-01') + 'T' + (a.scheduledTime || '00:00'));
+    const db = new Date((b.dateISO || '1970-01-01') + 'T' + (b.scheduledTime || '00:00'));
+    return db - da;
+  });
+  const dir = RTL_LANGS.includes(currentLang) ? 'rtl' : 'ltr';
+  const today = new Date().toLocaleDateString(LOCALE_MAP[currentLang] || 'en-US', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+  let rowsHtml = '';
+  if (sorted.length === 0) {
+    rowsHtml = '<tr><td colspan="4" style="text-align:center; padding:30px; color:#777;">' + t.noLogs + '</td></tr>';
+  } else {
+    sorted.forEach(l => {
+      const statusColor = l.status === 'given' ? '#15803D' : '#B91C1C';
+      const statusBg = l.status === 'given' ? '#DCFCE7' : '#FEE2E2';
+      const statusText = l.isPRN && l.status === 'given' ? t.statusPRN : (l.status === 'given' ? t.statusGiven : t.statusSkipped);
+      rowsHtml += '<tr>' +
+        '<td>' + escapeHtml(l.date || l.dateISO || '') + '</td>' +
+        '<td>' + escapeHtml(l.scheduledTime || '-') + '</td>' +
+        '<td><strong>' + escapeHtml(l.medName) + '</strong></td>' +
+        '<td><span style="background:' + statusBg + '; color:' + statusColor + '; padding:2px 8px; border-radius:99px; font-size:11px; font-weight:600;">' + statusText + '</span>' +
+        (l.reason ? '<div style="font-size:11px; color:#666; margin-top:3px;">' + escapeHtml(l.reason) + '</div>' : '') +
+        '</td></tr>';
+    });
+  }
+
+  const statsBlock = stats.total > 0 ?
+    '<div style="background:#FBFAF6; border:1px solid #E7E5E4; border-radius:10px; padding:14px; margin-bottom:18px;">' +
+      '<div style="font-size:11px; text-transform:uppercase; letter-spacing:1px; color:#777; font-weight:700; margin-bottom:10px;">' + t.statsThisWeek + ' · ' + stats.pct + '%</div>' +
+      '<div style="display:flex; gap:24px; justify-content:center;">' +
+        '<div style="text-align:center;"><div style="font-size:24px; font-weight:700; color:#15803D;">' + stats.given + '</div><div style="font-size:11px; color:#777;">' + t.statsGiven + '</div></div>' +
+        '<div style="text-align:center;"><div style="font-size:24px; font-weight:700; color:#B91C1C;">' + stats.skipped + '</div><div style="font-size:11px; color:#777;">' + t.statsSkipped + '</div></div>' +
+        '<div style="text-align:center;"><div style="font-size:24px; font-weight:700; color:#1C1917;">' + stats.total + '</div><div style="font-size:11px; color:#777;">' + t.statsTotal + '</div></div>' +
+      '</div></div>' : '';
+
+  const patientLine = patient.name ? '<div style="font-size:14px; color:#0F766E; margin-top:4px; font-weight:600;">' + escapeHtml(patient.name) + '</div>' : '';
+
+  const printDoc = '<!DOCTYPE html><html lang="' + currentLang + '" dir="' + dir + '"><head><meta charset="UTF-8"><title>' + t.reportHeader + '</title>' +
+    '<style>@page { size: A4; margin: 16mm; } * { box-sizing: border-box; } body { font-family: Heebo, system-ui, -apple-system, sans-serif; color: #1C1917; padding: 0; margin: 0; line-height: 1.5; } .header { border-bottom: 3px solid #0F766E; padding-bottom: 14px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-end; } .header h1 { margin: 0 0 4px; font-size: 22px; color: #0F766E; } .header .meta { font-size: 12px; color: #777; } .brand { font-size: 12px; font-weight: 700; color: #0F766E; letter-spacing: 1px; text-transform: uppercase; } table { width: 100%; border-collapse: collapse; font-size: 13px; } th { text-align: start; padding: 9px 8px; background: #F0FDFA; border-bottom: 2px solid #0F766E; font-size: 11px; color: #0B5C56; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; } td { padding: 9px 8px; border-bottom: 1px solid #E7E5E4; vertical-align: top; } .footer { margin-top: 28px; padding-top: 12px; border-top: 1px solid #E7E5E4; font-size: 11px; color: #999; text-align: center; } @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }</style>' +
+    '<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet"></head><body>' +
+    '<div class="header"><div><h1>' + t.reportHeader + '</h1>' + patientLine + '<div class="meta">' + today + '</div></div><div class="brand">Hub2Care</div></div>' +
+    statsBlock +
+    '<table><thead><tr><th>' + t.colDate + '</th><th>' + t.colTime + '</th><th>' + t.colMed + '</th><th>' + t.colStatus + '</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
+    '<div class="footer">' + t.reportFooter + '</div>' +
+    '<scr' + 'ipt>window.onload = function() { setTimeout(function() { window.print(); }, 300); };</scr' + 'ipt>' +
+    '</body></html>';
+
+  const win = window.open('', '_blank', 'width=800,height=900');
+  if (!win) {
+    const blob = new Blob([printDoc], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'medicine-report-' + isoToday() + '.html';
+    a.click();
+    URL.revokeObjectURL(url);
+    return;
+  }
+  win.document.open();
+  win.document.write(printDoc);
+  win.document.close();
+}
+
+// ============ SETTINGS ============
+function openSettings() {
+  document.getElementById('patientNameInput').value = patient.name || '';
+  refreshSettingsAvatar();
+  applyTheme();
+  refreshNotifToggle();
+  document.getElementById('settingsModal').classList.add('open');
+}
+function closeSettings() {
+  patient.name = document.getElementById('patientNameInput').value.trim();
+  savePatient();
+  refreshPatientHeader();
+  document.getElementById('settingsModal').classList.remove('open');
+}
+
+function refreshSettingsAvatar() {
+  const av = document.getElementById('settingsAvatar');
+  if (patient.photo) {
+    av.style.background = "url('" + patient.photo + "') center/cover no-repeat";
+    av.textContent = '';
+    document.getElementById('removePhotoBtn').style.display = 'flex';
+  } else {
+    av.style.background = 'var(--primary-tint)';
+    av.textContent = '👤';
+    document.getElementById('removePhotoBtn').style.display = 'none';
+  }
+}
+
+function onPatientPhoto(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    patient.photo = ev.target.result;
+    savePatient();
+    refreshSettingsAvatar();
+    refreshPatientHeader();
+  };
+  reader.readAsDataURL(file);
+}
+function removePatientPhoto() {
+  patient.photo = '';
+  savePatient();
+  refreshSettingsAvatar();
+  refreshPatientHeader();
+}
+
+function refreshNotifToggle() {
+  const tg = document.getElementById('notifToggle');
+  const status = document.getElementById('notifStatusText');
+  const t = T[currentLang];
+  if (!('Notification' in window)) {
+    tg.style.opacity = '0.4';
+    tg.style.pointerEvents = 'none';
+    status.textContent = t.notifBlocked;
+    return;
+  }
+  if (Notification.permission === 'granted') {
+    tg.classList.add('on');
+    status.textContent = t.systemNotifsHint;
+  } else if (Notification.permission === 'denied') {
+    tg.classList.remove('on');
+    status.textContent = t.notifBlocked;
+  } else {
+    tg.classList.remove('on');
+    status.textContent = t.systemNotifsHint;
+  }
+}
+async function toggleSystemNotifs() {
+  if (!('Notification' in window)) return;
+  if (Notification.permission === 'granted' || Notification.permission === 'denied') {
+    toast(T[currentLang].notifBlocked);
+    return;
+  }
+  await requestNotifPerm();
+}
+
+// ============ EXPORT / IMPORT ============
+function exportData() {
+  const data = {
+    version: 3,
+    exportedAt: new Date().toISOString(),
+    patient,
+    medicines,
+    logs,
+    settings: { lang: currentLang, theme: currentTheme }
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  const safeName = (patient.name || 'patient').replace(/[^\p{L}\p{N}_-]+/gu, '_').slice(0, 40);
+  a.download = 'hub2care-' + safeName + '-' + isoToday() + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  toast(T[currentLang].toastExported);
+}
+
+function importData(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      if (!data || !Array.isArray(data.medicines) || !Array.isArray(data.logs)) {
+        throw new Error('Invalid format');
+      }
+      if (!confirm(T[currentLang].importConfirm)) {
+        e.target.value = '';
+        return;
+      }
+      medicines = data.medicines.map(m => ({
+        ...m,
+        times: Array.isArray(m.times) ? m.times : (m.time ? [m.time] : []),
+        days: Array.isArray(m.days) ? m.days : [0,1,2,3,4,5,6],
+        color: m.color || 'teal',
+        stock: m.stock !== undefined ? m.stock : null,
+        isPRN: !!m.isPRN
+      }));
+      logs = data.logs;
+      if (data.patient) { patient = data.patient; savePatient(); }
+      saveAll();
+      refreshPatientHeader();
+      toast(T[currentLang].toastImported);
+      closeSettings();
+      render();
+    } catch (err) {
+      toast(T[currentLang].toastImportFail);
+    }
+    e.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+// ============ TOAST ============
+let toastTimer;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+// ============ NOTIF BANNER ============
+function showNotifBanner() {
+  if (notifPermAsked) return;
+  if (!('Notification' in window)) return;
+  if (Notification.permission !== 'default') return;
+  if (document.getElementById('notifBanner')) return;
+  const t = T[currentLang];
+  const banner = document.createElement('div');
+  banner.id = 'notifBanner';
+  banner.className = 'notif-banner no-print';
+  banner.innerHTML =
+    '<div class="notif-banner-icon">🔔</div>' +
+    '<div class="notif-banner-text">' + t.notifAsk +
+    '<div class="notif-banner-actions">' +
+    '<button class="notif-banner-btn" onclick="requestNotifPerm()">' + t.notifYes + '</button>' +
+    '<button class="notif-banner-dismiss" onclick="dismissNotifBanner()">' + t.notifNo + '</button>' +
+    '</div></div>';
+  const stats = document.querySelector('.stats');
+  stats.parentNode.insertBefore(banner, stats.nextSibling);
+}
+
+// ============ INIT ============
+applyTheme();
+setLang(currentLang);
+refreshPatientHeader();
+updateClock();
+render();
+
+if (medicines.length > 0 && !notifPermAsked && 'Notification' in window && Notification.permission === 'default') {
+  setTimeout(() => showNotifBanner(), 1200);
+}
+
+setInterval(() => { updateClock(); render(); }, 60000);
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) { updateClock(); render(); }
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
+    closeLangMenu();
+  }
+});
+</script>
+</body>
+</html>
